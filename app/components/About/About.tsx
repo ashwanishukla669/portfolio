@@ -4,9 +4,9 @@ import { CountUp } from "../ui/CountUp";
 import { YEARS_EXPERIENCE } from "../../data/profile";
 
 const stats = [
-  { value: YEARS_EXPERIENCE, label: "Years Experience" },
-  { value: "80+", label: "Live Websites" },
-  { value: "7", label: "Companies" },
+  { value: YEARS_EXPERIENCE, label: "Years of Experience" },
+  { value: "150+", label: "Projects Delivered" },
+  { value: "50+", label: "Happy Clients" },
   { value: "10+", label: "Technologies" },
 ];
 

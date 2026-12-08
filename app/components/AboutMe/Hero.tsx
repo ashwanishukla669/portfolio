@@ -134,11 +134,11 @@ export default function Hero() {
             <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gray-900 p-2 shadow-2xl">
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl">
                 <Image                  
-                  src="/about-me.png"
+                  src="/profile-photo.webp"
                   alt="Ashwani Shukla - Senior Front-End Engineer"
                   fill
                   priority
-                  sizes="(max-width: 640px) 90vw, (max-width: 1024px) 380px, 380px"
+                  sizes="(max-width: 640px) 100vw, 480px"
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>

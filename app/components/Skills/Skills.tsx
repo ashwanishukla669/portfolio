@@ -22,9 +22,19 @@ export const Skills = () => {
             className="h-full"
           >
             <article className="h-full rounded-2xl border border-gray-800 bg-[#111c29]/50 p-5 transition-[transform,border-color] duration-300 hover:-translate-y-1 hover:border-emerald-500/30 sm:p-6">
-              <h3 className="mb-4 text-[17px] font-semibold leading-6 text-white sm:text-[18px]">
+              <h3
+                className={`${
+                  group.note ? "mb-1" : "mb-4"
+                } text-[17px] font-semibold leading-6 text-white sm:text-[18px]`}
+              >
                 {group.title}
               </h3>
+
+              {group.note && (
+                <p className="mb-4 text-[13px] leading-5 text-gray-400">
+                  {group.note}
+                </p>
+              )}
 
               <ul className="flex flex-wrap gap-2">
                 {group.items.map((item) => (

@@ -1,5 +1,12 @@
+type SkillGroup = {
+  title: string;
+  /** Optional short line shown under the title (e.g. "currently learning"). */
+  note?: string;
+  items: string[];
+};
+
 // Grouped to match the resume. Only list tools you are comfortable discussing in an interview.
-export const skillGroups = [
+export const skillGroups: SkillGroup[] = [
   {
     title: "Frontend",
     items: [
@@ -28,8 +35,9 @@ export const skillGroups = [
     ],
   },
   {
-    title: "Backend (Foundational)",
-    items: ["Node.js", "Express.js", "MongoDB", "Laravel", "CodeIgniter"],
+    title: "Backend (Basic Knowledge)",
+    note: "Learning, no work experience yet.",
+    items: ["Node.js", "Express.js", "MongoDB"],
   },
   {
     title: "Design",
