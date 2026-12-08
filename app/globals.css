@@ -43,3 +43,43 @@ body {
     background: #334155; /* Hover karne par thoda light color */
   }
 }
+
+/* ---------- Motion ----------
+   Every animation below is switched off for visitors who ask their device
+   for reduced motion. Only opacity / transform are animated (no layout shift). */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .anim-fade-up {
+    /* --delay lets each element start a little after the previous one */
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) backwards;
+  }
+
+  .page-enter {
+    animation: fade-in 0.4s ease-out both;
+  }
+}
+
+/* Keyboard focus ring (not shown after a mouse click). Form fields keep their own ring. */
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}

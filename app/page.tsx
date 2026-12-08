@@ -1,6 +1,8 @@
 import Hero from './components/AboutMe/Hero'
 import { LookingFor } from './components/LookingFor/LookingFor'
-import { WhatIDO } from './components/WhatIDo/WhatIDo'
+import { About } from './components/About/About'
+import { Skills } from './components/Skills/Skills'
+import { Experience } from './components/Experience/Experience'
 
 const Page = () => {
   return (
@@ -9,7 +11,11 @@ const Page = () => {
       <div className='border-b-1 border-gray-800'></div>
       <LookingFor />
       <div className='border-b-1 border-gray-800'></div>
-      <WhatIDO />
+      <About />
+      <div className='border-b-1 border-gray-800'></div>
+      <Skills />
+      <div className='border-b-1 border-gray-800'></div>
+      <Experience />
       <div className='border-b-1 border-gray-800'></div>
     </>
   )

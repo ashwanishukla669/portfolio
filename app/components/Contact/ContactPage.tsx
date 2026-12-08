@@ -507,10 +507,10 @@ export default function ContactPage() {
         </h1>
 
         <p className="max-w-2xl text-[15px] leading-8 text-gray-200">
-          Looking for an experienced WordPress, Shopify,
-          or Frontend Developer? Whether you have a job
-          opportunity, a project, or a collaboration in
-          mind, I&apos;d be happy to connect.
+          Hiring for a Front-End, WordPress or Shopify
+          developer role? I&apos;m currently open to
+          full-time opportunities and would be glad to
+          hear from you.
         </p>
       </div>
 
@@ -577,7 +577,7 @@ export default function ContactPage() {
               <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
 
               <h3 className="text-lg font-semibold text-white">
-                Let&apos;s Work Together
+                Open to Full-Time Roles
               </h3>
             </div>
 
@@ -588,15 +588,26 @@ export default function ContactPage() {
               and modern frontend development.
             </p>
 
-            <a
-              href="https://www.linkedin.com/in/shuklaashwani/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
-            >
-              Connect on LinkedIn
-              <FiArrowUpRight size={16} />
-            </a>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a
+                href="https://www.linkedin.com/in/shuklaashwani/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+              >
+                Connect on LinkedIn
+                <FiArrowUpRight size={16} />
+              </a>
+
+              <a
+                href="/pdf/resume.pdf"
+                download="Ashwani_Shukla_Resume.pdf"
+                className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-emerald-400 transition-colors hover:text-emerald-300"
+              >
+                Download Resume
+                <FiArrowUpRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
 
@@ -609,8 +620,8 @@ export default function ContactPage() {
               </h2>
 
               <p className="text-sm leading-7 text-gray-200">
-                Share a few details about your
-                opportunity or project.
+                Share a few details about the role or
+                opportunity.
               </p>
             </div>
 
@@ -760,7 +771,7 @@ export default function ContactPage() {
                         ? "contact-subject-error"
                         : undefined
                     }
-                    placeholder="Job opportunity / Project inquiry"
+                    placeholder="Job opportunity / Interview"
                     className={getInputClass("subject")}
                   />
 
@@ -784,7 +795,7 @@ export default function ContactPage() {
                   maxLength={3000}
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your opportunity or project..."
+                  placeholder="Tell me about the role or your team..."
                   className={`${getInputClass("message")} resize-y`}
                 />
               </div>

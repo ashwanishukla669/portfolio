@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { FiArrowUpRight, FiCheckCircle, FiMapPin } from "react-icons/fi";
+import { YEARS_EXPERIENCE } from "../../data/profile";
+import { Reveal } from "../ui/Reveal";
 
 const roles = [
-  "Senior WordPress Developer",
-  "Shopify Developer",
-  "Frontend Developer (React.js / Next.js)",
+  "Senior Front-End Engineer",
+  "React.js / Next.js Developer",
+  "WordPress & Shopify Developer",
 ];
 
 export const LookingFor = () => {
   return (
     <section className="relative py-10 sm:py-12 lg:py-14">
-      <div className="max-w-[850px]">
+      <Reveal className="max-w-[850px]">
         {/* Section Label */}
         <div className="mb-4 flex items-center gap-3">
           <span className="h-0.5 w-8 bg-emerald-400" />
@@ -29,8 +31,8 @@ export const LookingFor = () => {
         {/* Description */}
         <p className="max-w-[800px] text-[15px] leading-7 text-gray-200 sm:text-[16px] sm:leading-8">
           I&apos;m currently looking for a full-time job where I can
-          put my 13+ years of web development experience to use. I&apos;m
-          open to roles such as:
+          put my {YEARS_EXPERIENCE}{" "}years of web development
+          experience to use. I&apos;m open to roles such as:
         </p>
 
         {/* Roles */}
@@ -68,13 +70,13 @@ export const LookingFor = () => {
           <a
             href="/pdf/resume.pdf"
             download="Ashwani_Shukla_Resume.pdf"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-gray-200 transition-colors duration-200 hover:text-emerald-400"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-gray-200 transition-colors duration-200 hover:text-emerald-400"
           >
             Download Resume
             <FiArrowUpRight size={17} />
           </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 };

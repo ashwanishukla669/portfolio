@@ -37,12 +37,12 @@ export const projects = [
     id: 4,
     title: "Kapil Gupta",
     description:
-      "Independently developed a responsive React.js and Next.js website from provided Figma designs. Integrated blog content from an existing WordPress website.",
+      "Developed a responsive React.js and Next.js website from provided Figma designs. Integrated blog content from an existing WordPress website.",
     image: "/portfolio/kg-cover.jpg",
     category: "react",
     link: "https://www.kapilgupta.in/",
     date: "2025-09-05",
-    role: "Independent Frontend Developer",
+    role: "Frontend Developer",
     technologies: [
       "React.js",
       "Next.js",

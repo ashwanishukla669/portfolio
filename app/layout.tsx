@@ -4,6 +4,8 @@ import { Lato } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "./components/Sidebar";
 import MobileNavbar from "./components/MobileNavbar";
+import { BackToTop } from "./components/ui/BackToTop";
+import { YEARS_EXPERIENCE } from "./data/profile";
 
 const siteUrl = "https://ashwanidev.vercel.app";
 
@@ -18,12 +20,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
   title: {
-    default: "Ashwani Shukla | WordPress & Shopify Developer",
+    default: "Ashwani Shukla | Senior Front-End Engineer",
     template: "%s | Ashwani Shukla",
   },
 
-  description:
-    "Ashwani Shukla is a WordPress and Shopify developer with 13+ years of experience in Elementor, WooCommerce, custom websites and responsive web development. Currently looking for full-time opportunities.",
+  description: `Ashwani Shukla is a Senior Front-End Engineer with ${YEARS_EXPERIENCE} years of experience in React.js, Next.js, WordPress and Shopify. Currently looking for full-time opportunities.`,
 
   verification: {
     google: "2pQR60GtHFhoVuyHtimQWkAU5ektx67N4br2xDPNK40",
@@ -33,18 +34,16 @@ export const metadata: Metadata = {
 
   keywords: [
     "Ashwani Shukla",
+    "Front-End Developer",
+    "Senior Front-End Engineer",
+    "React Developer",
+    "Next.js Developer",
+    "TypeScript Developer",
     "WordPress Developer",
     "Shopify Developer",
-    "Freelance Web Developer",
-    "WordPress Developer India",
-    "Shopify Developer India",
     "Elementor Developer",
     "WooCommerce Developer",
-    "Shopify Theme Customization",
-    "Next.js Developer",
-    "React Developer",
-    "AI Assisted Web Development",
-    "Custom Website Development",
+    "Front-End Developer Delhi",
   ],
 
   authors: [
@@ -74,16 +73,15 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: siteUrl,
     siteName: "Ashwani Shukla Portfolio",
-    title: "Ashwani Shukla | WordPress & Shopify Developer",
+    title: "Ashwani Shukla | Senior Front-End Engineer",
     description:
-      "Explore WordPress, Shopify, WooCommerce and custom web development projects by Ashwani Shukla. Open to full-time opportunities.",
+      "Senior Front-End Engineer specializing in React.js, Next.js, WordPress and Shopify. Explore my projects and experience. Open to full-time opportunities.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Ashwani Shukla | WordPress & Shopify Developer",
-    description:
-      "Senior WordPress and Shopify developer with 13+ years of experience, open to full-time opportunities.",
+    title: "Ashwani Shukla | Senior Front-End Engineer",
+    description: `Senior Front-End Engineer with ${YEARS_EXPERIENCE} years of experience, open to full-time opportunities.`,
   },
 
   category: "technology",
@@ -95,12 +93,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
         className={`${lato.variable} antialiased`}
       >
-        <div className="flex flex-col lg:flex-row min-h-[calc(100vh-70px)] lg:min-h-screen pt-[50px] lg:pt-0">
+        <div className="flex flex-col lg:flex-row min-h-[calc(100vh-70px)] lg:min-h-screen pt-[70px] lg:pt-0">
           <div className="hidden lg:flex">
             <Sidebar />
           </div>
@@ -116,6 +114,8 @@ export default function RootLayout({
             </div>
           </main>
         </div>
+
+        <BackToTop />
       </body>
     </html>
   );

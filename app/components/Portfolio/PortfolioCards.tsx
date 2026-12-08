@@ -17,6 +17,14 @@ const categoryLabels: Record<string, string> = {
   static: "Static Website",
 };
 
+// Shown as "My role" when a project has no specific role set in projects.ts.
+const defaultRoles: Record<string, string> = {
+  wordPress: "WordPress Developer",
+  shopify: "Shopify Developer",
+  react: "Front-End Developer",
+  static: "Front-End Developer",
+};
+
 export default function PortfolioCards() {
   const [activeTab, setActiveTab] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
@@ -105,11 +113,12 @@ export default function PortfolioCards() {
       {currentProjects.length > 0 ? (
         <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
 
-          {currentProjects.map((project) => (
+          {currentProjects.map((project, index) => (
             <article
               key={project.id}
+              style={{ "--delay": `${index * 80}ms` } as React.CSSProperties}
               className="
-                group flex h-full flex-col
+                anim-fade-up group flex h-full flex-col
                 overflow-hidden rounded-2xl
                 border border-gray-800
                 bg-[#111c29]
@@ -207,10 +216,12 @@ export default function PortfolioCards() {
 
                   {/* Developer Role */}
                   <span className="text-xs font-medium text-gray-200">
+                    <span className="text-gray-400">My role: </span>
                     {"role" in project &&
                     typeof project.role === "string"
                       ? project.role
-                      : "Web Development"}
+                      : defaultRoles[project.category] ??
+                        "Front-End Developer"}
                   </span>
 
                   {/* Live Website Link */}
@@ -219,7 +230,7 @@ export default function PortfolioCards() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="
-                      inline-flex items-center gap-2
+                      -my-3 inline-flex items-center gap-2 py-3
                       text-sm font-semibold
                       text-emerald-400
                       transition-colors
@@ -265,6 +276,7 @@ export default function PortfolioCards() {
             }
             disabled={safeCurrentPage === 1}
             className="
+              inline-flex min-h-11 items-center lg:min-h-0
               rounded-lg border border-gray-700
               px-4 py-2 text-sm font-medium
               text-gray-200
@@ -293,7 +305,7 @@ export default function PortfolioCards() {
                   : undefined
               }
               className={`
-                flex h-10 min-w-10
+                flex h-11 min-w-11 lg:h-10 lg:min-w-10
                 items-center justify-center
                 rounded-lg border px-3
                 text-sm font-semibold
@@ -322,6 +334,7 @@ export default function PortfolioCards() {
             }
             disabled={safeCurrentPage === totalPages}
             className="
+              inline-flex min-h-11 items-center lg:min-h-0
               rounded-lg border border-gray-700
               px-4 py-2 text-sm font-medium
               text-gray-200
