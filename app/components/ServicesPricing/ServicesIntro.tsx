@@ -85,7 +85,7 @@ export const ServicesIntro = () => {
               href="/contact"
               className="inline-flex items-center justify-center gap-3 rounded-xl bg-emerald-500 px-6 py-3.5 text-sm font-bold text-[#020617] shadow-lg shadow-emerald-500/10 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400"
             >
-              Let's Discuss Your Project
+              Let&apos;s Discuss Your Project
               <FiArrowUpRight size={18} />
             </Link>
 

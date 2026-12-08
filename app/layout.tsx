@@ -8,7 +8,7 @@ import MobileNavbar from "./components/MobileNavbar";
 const siteUrl = "https://ashwanidev.vercel.app";
 
 const lato = Lato({
-  weight: ["100", "300", "400", "700", "900"],
+  weight: ["400", "700", "900"],
   variable: "--font-lato",
   subsets: ["latin"],
   display: "swap",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "Ashwani Shukla is a WordPress and Shopify developer with 10+ years of experience in Elementor, WooCommerce, custom websites and responsive web development.",
+    "Ashwani Shukla is a WordPress and Shopify developer with 13+ years of experience in Elementor, WooCommerce, custom websites and responsive web development. Currently looking for full-time opportunities.",
 
   verification: {
     google: "2pQR60GtHFhoVuyHtimQWkAU5ektx67N4br2xDPNK40",
@@ -76,14 +76,14 @@ export const metadata: Metadata = {
     siteName: "Ashwani Shukla Portfolio",
     title: "Ashwani Shukla | WordPress & Shopify Developer",
     description:
-      "Explore WordPress, Shopify, WooCommerce and custom web development projects by Ashwani Shukla.",
+      "Explore WordPress, Shopify, WooCommerce and custom web development projects by Ashwani Shukla. Open to full-time opportunities.",
   },
 
   twitter: {
     card: "summary_large_image",
     title: "Ashwani Shukla | WordPress & Shopify Developer",
     description:
-      "Professional WordPress, Shopify and custom website development services.",
+      "Senior WordPress and Shopify developer with 13+ years of experience, open to full-time opportunities.",
   },
 
   category: "technology",

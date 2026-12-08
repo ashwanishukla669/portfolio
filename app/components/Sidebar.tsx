@@ -4,8 +4,6 @@
 import Image from "next/image";
 import { SocialIcons } from "./ui/SocialIcons";
 import {
-  FaFacebookF,
-  FaInstagram,
   FaLinkedinIn,
   FaLocationArrow,
   FaYoutube,
@@ -15,8 +13,6 @@ import type { FC } from "react";
 import { NAV_ITEMS, NavItem } from "./ui/navigation";
 import Link from "next/link";
 import { Button } from "./ui/Button";
-import { BsYoutube } from "react-icons/bs";
-import { CgYoutube } from "react-icons/cg";
 
 type Props = {
   closeDrawer?: () => void;
@@ -32,7 +28,7 @@ export const Sidebar: FC<Props> = ({ closeDrawer }) => {
   };
 
   return (
-    <aside className="sticky top-0 flex h-screen w-full flex-col overflow-y-auto bg-[#020617] px-6 py-7 custom-scrollbar lg:w-[280px]">
+    <aside className="sticky top-0 flex min-h-0 w-full flex-1 flex-col overflow-y-auto bg-[#020617] px-6 py-7 custom-scrollbar lg:h-screen lg:w-[280px] lg:flex-none">
       {/* Profile Section */}
       <div className="flex flex-col items-center text-center">
 
@@ -59,12 +55,12 @@ export const Sidebar: FC<Props> = ({ closeDrawer }) => {
         </div>
 
         {/* Professional Title */}
-        <h2 className="mb-2 text-base font-semibold leading-snug text-white">
+        <p className="mb-2 text-base font-semibold leading-snug text-white">
           WordPress & Shopify
           <span className="block text-emerald-400">
             Developer
           </span>
-        </h2>
+        </p>
 
         {/* Short Description */}
         <p className="mb-5 max-w-[230px] text-xs leading-5 text-gray-400">

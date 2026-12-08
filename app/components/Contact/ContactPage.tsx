@@ -58,6 +58,24 @@ const commonEmailProviders = [
   "protonmail.com",
 ];
 
+// Real email domains that sit one character away from a provider above
+// (e.g. mail.com vs gmail.com). They must never be flagged as typos.
+const legitLookalikeDomains = ["mail.com", "email.com", "bol.com"];
+
+// Reduce typed or pasted text to a 10-digit Indian mobile number.
+// Pasted "+91 98765 43210" or "098765 43210" must not turn into a wrong number.
+function normalizePhone(raw: string): string {
+  let digits = raw.replace(/\D/g, "");
+
+  if (digits.length >= 12 && digits.startsWith("91")) {
+    digits = digits.slice(2);
+  } else if (digits.length === 11 && digits.startsWith("0")) {
+    digits = digits.slice(1);
+  }
+
+  return digits.slice(0, 10);
+}
+
 // Levenshtein distance for common domain typos
 function editDistance(a: string, b: string): number {
   const previous = Array.from(
@@ -149,6 +167,10 @@ function validateField(
         !/^[a-z]+$/.test(tld)
       ) {
         return "Please enter a valid email domain extension.";
+      }
+
+      if (legitLookalikeDomains.includes(domain)) {
+        return "";
       }
 
       // Detect likely typos of common email providers
@@ -265,9 +287,7 @@ export default function ContactPage() {
     let value = event.target.value;
 
     if (field === "phone") {
-      value = value
-        .replace(/\D/g, "")
-        .slice(0, 10);
+      value = normalizePhone(value);
     }
 
     setFormData((prev) => ({
@@ -370,6 +390,20 @@ export default function ContactPage() {
       return;
     }
 
+    // Honeypot: real visitors never see or tick this box, bots often do.
+    const honeypot = formRef.current?.elements.namedItem(
+      "botcheck"
+    ) as HTMLInputElement | null;
+
+    if (honeypot?.checked) {
+      // Pretend success so the bot learns nothing; nothing is sent.
+      setStatus("success");
+      setFormData(initialForm);
+      setErrors({});
+      setTouched({});
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -458,7 +492,7 @@ export default function ContactPage() {
       {/* Page Header */}
       <div className="mb-10">
         <div className="mb-4 flex items-center gap-3">
-          <span className="h-[2px] w-8 bg-emerald-400" />
+          <span className="h-0.5 w-8 bg-emerald-400" />
 
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-400">
             LET&apos;S CONNECT
@@ -548,7 +582,8 @@ export default function ContactPage() {
             </div>
 
             <p className="mb-5 text-sm leading-7 text-gray-200">
-              Interested in opportunities involving
+              I&apos;m currently looking for a full-time
+              role. Interested in opportunities involving
               WordPress, Shopify, React.js, Next.js,
               and modern frontend development.
             </p>
@@ -585,6 +620,16 @@ export default function ContactPage() {
               noValidate
               className="space-y-5"
             >
+              {/* Honeypot (hidden from people, checked in handleSubmit) */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
+
               {/* Row 1: Name and Email */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 {/* Name */}
@@ -672,7 +717,7 @@ export default function ContactPage() {
                     autoComplete="tel-national"
                     required
                     minLength={10}
-                    maxLength={10}
+                    maxLength={16}
                     pattern="[6-9][0-9]{9}"
                     value={formData.phone}
                     onChange={handleChange}

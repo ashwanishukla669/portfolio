@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/app/data/projects";
@@ -20,6 +20,7 @@ const categoryLabels: Record<string, string> = {
 export default function PortfolioCards() {
   const [activeTab, setActiveTab] = useState("all");
   const [currentPage, setCurrentPage] = useState(1);
+  const topRef = useRef<HTMLDivElement>(null);
 
   // Filter and sort projects by latest date
   const filteredProjects = useMemo(() => {
@@ -68,10 +69,20 @@ export default function PortfolioCards() {
   // Handle pagination
   const handlePageChange = (page: number) => {
     setCurrentPage(page);
+
+    // Bring the user back to the top of the list (below the fixed mobile navbar).
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    topRef.current?.scrollIntoView({
+      behavior: reduceMotion ? "auto" : "smooth",
+      block: "start",
+    });
   };
 
   return (
-    <div className="w-full">
+    <div ref={topRef} className="w-full scroll-mt-24">
 
       {/* Category Filters */}
       <PortfolioTabs

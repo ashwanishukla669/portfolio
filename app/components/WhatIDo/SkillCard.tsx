@@ -54,7 +54,7 @@ export default function SkillCard({
         aria-hidden="true"
         className="mt-auto pt-5"
       >
-        <div className="h-[2px] w-0 rounded-full bg-emerald-400 transition-all duration-300 group-hover:w-12" />
+        <div className="h-0.5 w-0 rounded-full bg-emerald-400 transition-all duration-300 group-hover:w-12" />
       </div>
     </article>
   );

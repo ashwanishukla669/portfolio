@@ -18,7 +18,7 @@ export default function PortfolioPage() {
 
         {/* Section Label */}
         <div className="mb-4 flex items-center gap-3">
-          <span className="h-[2px] w-8 bg-emerald-400" />
+          <span className="h-0.5 w-8 bg-emerald-400" />
 
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
             My Selected Work
