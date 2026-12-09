@@ -162,7 +162,7 @@ export const projects = [
       "Built a full-stack CRUD web application using Next.js (App Router), React.js, Tailwind CSS, and MongoDB with REST API route handlers for creating, reading, updating, and deleting records.",
     image: "/portfolio/thapr-crud-app.webp",
     category: "react",
-    link: "https://user-crud-azdftfljs-ashwani-shukla.vercel.app/",
+    link: "https://user-crud-app-three.vercel.app/",
     date: "2026-12-09",
     role: "Full-Stack Developer",
     technologies: ["Next.js", "React.js", "MongoDB", "Mongoose", "Tailwind CSS"],
