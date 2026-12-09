@@ -135,7 +135,6 @@ export const projects = [
     "Responsive Design",
   ],
 },
-
 {
   id: 11,
   title: "IRC Engineering Services",
@@ -156,5 +155,17 @@ export const projects = [
     "Responsive Design",
   ],
 },
+{
+    id: 12,
+    title: "Next.js & MongoDB CRUD App",
+    description:
+      "Built a full-stack CRUD web application using Next.js (App Router), React.js, Tailwind CSS, and MongoDB with REST API route handlers for creating, reading, updating, and deleting records.",
+    image: "/portfolio/thapr-crud-app.webp",
+    category: "react",
+    link: "https://user-crud-azdftfljs-ashwani-shukla.vercel.app/",
+    date: "2026-12-09",
+    role: "Full-Stack Developer",
+    technologies: ["Next.js", "React.js", "MongoDB", "Mongoose", "Tailwind CSS"],
+  },
 
 ];
