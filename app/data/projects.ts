@@ -168,4 +168,25 @@ export const projects = [
     technologies: ["Next.js", "React.js", "MongoDB", "Mongoose", "Tailwind CSS"],
   },
 
+{
+  id: 13,
+  title: "MERN Stack – Full Stack CRUD Application",
+  description:
+    "Developed a full-stack CRUD web application using the MERN stack (MongoDB, Express.js, React.js, and Node.js). Implemented REST APIs for creating, reading, updating, and deleting records, with MongoDB for database management and Tailwind CSS for a responsive user interface.",
+  image: "/portfolio/school-admin-dashboard.webp",
+  category: "react",
+  link: "https://school-admin-management-portal.vercel.app/",
+  date: "2026-12-09",
+  role: "Full-Stack Developer",
+  technologies: [
+    "React.js",
+    "Node.js",
+    "Express.js",
+    "MongoDB",
+    "Mongoose",
+    "Tailwind CSS"
+  ],
+},
+ 
+
 ];
