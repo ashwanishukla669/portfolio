@@ -1,12 +1,10 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "./data/profile";
 
-// Private site: ask all crawlers (Google, Bing, etc.) not to crawl anything.
-// No sitemap is published on purpose.
+// Public site: search engines may crawl every page.
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: {
-      userAgent: "*",
-      disallow: "/",
-    },
+    rules: { userAgent: "*", allow: "/" },
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

@@ -1,32 +1,39 @@
-import React, { FC, ReactNode, ButtonHTMLAttributes } from 'react'
+import type { AnchorHTMLAttributes, ReactNode } from "react";
+import Link from "next/link";
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>{
-    children: ReactNode;
-    variant?: "primary" | "secondary";
-    className?: string;
-    icon?: ReactNode;
+type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
+  href: string;
+  children: ReactNode;
+  variant?: "primary" | "secondary";
 };
 
-export const Button: FC<ButtonProps> = ({ 
-    children, 
-    variant = "primary",
-    className = "",
-    icon,
-    ...props
-    }) => {
+const base =
+  "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border px-6 text-[15px] font-semibold transition-colors duration-200";
 
-    const baseStyles = "w-[auto] inline-block items-center justify-center rounded-md px-4 py-2 font-semibold transition cursor-pointer";
-    const variants = {
-        primary: "bg-emerald-500 hover:bg-emerald-400 text-white",
-        secondary: "bg-slate-700 hover:bg-slate-600 text-white",
-    }
+const variants = {
+  primary:
+    "border-primary bg-primary text-white hover:border-primary-dark hover:bg-primary-dark",
+  secondary:
+    "border-primary bg-white text-primary hover:border-primary-dark hover:text-primary-dark",
+};
 
-  return (
-   <button className={`${baseStyles} ${variants[variant]} ${className} hover:scale-105 active:scale-95 transition-all duration-500`} {...props}>
-      <span className='flex gap-2 items-center justify-center'>
-        {icon && <span>{icon}</span>}
-        {children}
-      </span>
-    </button>
-  )
-}
+// A link that looks like a button. Files (e.g. the resume) use a plain <a>.
+export const ButtonLink = ({
+  href,
+  children,
+  variant = "primary",
+  className = "",
+  ...props
+}: Props) => {
+  const classes = `${base} ${variants[variant]} ${className}`;
+
+  return href.startsWith("/pdf/") ? (
+    <a href={href} className={classes} {...props}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={classes} {...props}>
+      {children}
+    </Link>
+  );
+};

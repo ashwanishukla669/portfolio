@@ -5,26 +5,30 @@ type Props = {
   label: string;
   title: string;
   accent: string;
+  /** Use "h1" for the first heading of a page. */
+  as?: "h1" | "h2";
   children?: ReactNode;
 };
 
-// Same heading pattern used by every home-page section.
-export const SectionHeader = ({ label, title, accent, children }: Props) => {
+// Same heading pattern used by every section and page.
+export const SectionHeader = ({
+  label,
+  title,
+  accent,
+  as: Heading = "h2",
+  children,
+}: Props) => {
   return (
-    <Reveal className="mb-9 max-w-[850px]">
-      <div className="mb-4 flex items-center gap-3">
-        <span className="h-0.5 w-8 bg-emerald-400" />
+    <Reveal className="mb-8 max-w-[800px] lg:mb-10">
+      <p className="mb-3 text-sm font-semibold text-primary">{label}</p>
 
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
-          {label}
-        </span>
-      </div>
+      <Heading className="mb-4 text-[28px] font-bold leading-tight tracking-tight text-ink sm:text-[36px]">
+        {title} <span className="text-primary">{accent}</span>
+      </Heading>
 
-      <h2 className="mb-5 text-[30px] font-bold leading-tight tracking-tight text-white sm:text-[36px]">
-        {title} <span className="text-emerald-400">{accent}</span>
-      </h2>
-
-      {children}
+      {children && (
+        <div className="text-base leading-7 text-muted">{children}</div>
+      )}
     </Reveal>
   );
 };

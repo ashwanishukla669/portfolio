@@ -1,5 +1,3 @@
-"use client";
-
 import { IconType } from "react-icons";
 
 type SocialItem = {
@@ -16,7 +14,7 @@ type SocialIconsProps = {
 
 export const SocialIcons = ({ items, size = 16 }: SocialIconsProps) => {
   return (
-    <div className="flex gap-3 justify-center">
+    <div className="flex gap-3 ">
       {items.map(({ icon: Icon, href, label, target }, index) => (
         <a
           key={index}
@@ -24,9 +22,9 @@ export const SocialIcons = ({ items, size = 16 }: SocialIconsProps) => {
           target={target}         
           rel={target === "_blank" ? "noopener noreferrer" : undefined}
           aria-label={label}
-          className="w-11 h-11 lg:w-9 lg:h-9 flex items-center justify-center rounded-full
-                     bg-emerald-600 text-white
-                     hover:bg-emerald-500 transition"
+          className="w-11 h-11 flex items-center justify-center rounded-full
+                     border border-white/20 text-slate-300
+                     hover:border-white hover:text-white transition-colors"
         >
           <Icon size={size} strokeWidth={1.5} />
         </a>

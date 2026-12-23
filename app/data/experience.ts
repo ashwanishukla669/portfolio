@@ -1,37 +1,49 @@
-// Work history, copied from resume.pdf.
+// Roles, companies and descriptions match https://www.ashwanishukla.in/about-me/
+// Periods come from resume.pdf, which gives one date range per group of companies.
 export const experience = [
   {
-    role: "Sr. Front-End Engineer",
-    companies: ["OMLogic Consulting Pvt Ltd"],
     period: "2021 – Present",
-    location: "Delhi, India",
-    points: [
-      "Lead React.js & Next.js development — built reusable component libraries, TypeScript-first codebases, and SSR-optimized pages.",
-      "Improved Core Web Vitals (LCP, CLS, FID) across client projects, directly boosting SEO rankings.",
-      "Architected WordPress and Shopify solutions for international clients across e-commerce, healthcare, and education.",
-      "Mentored junior developers; managed end-to-end delivery from design handoff to Vercel deployment.",
+    jobs: [
+      {
+        role: "Sr. Frontend Developer",
+        company: "OMLogic Consulting Pvt Ltd",
+        description:
+          "Working on frontend development, building responsive website layouts and improving user experience with clean, well-structured code.",
+      },
     ],
   },
   {
-    role: "Web Designer / Front-End Developer",
-    companies: ["Beta Soft Technology", "Red Dash Media", "Webtics Infomedia"],
     period: "2019 – 2021",
-    location: "",
-    points: [
-      "Delivered 50+ WordPress & Shopify customizations for global clients across diverse industries.",
-      "Built pixel-perfect PSD-to-HTML interfaces using HTML5, CSS3, Bootstrap, and jQuery.",
-      "Developed WooCommerce and OpenCart storefronts with custom design integration.",
+    jobs: [
+      {
+        role: "Web Developer",
+        company: "Beta Software Technology",
+        description:
+          "Worked on website development, creating functional web pages and user-friendly website experiences using frontend technologies.",
+      },
     ],
   },
   {
-    role: "Junior Web Designer",
-    companies: ["Web Designing Lab", "Futuristic Software", "Fennel Infotech"],
     period: "2013 – 2018",
-    location: "",
-    points: [
-      "Designed and built static & CMS websites for SME clients across India.",
-      "Gained core expertise in Magento, CodeIgniter, and Laravel front-end integration.",
-      "Translated Photoshop mockups into responsive, browser-ready HTML/CSS.",
+    jobs: [
+      {
+        role: "Web Designer",
+        company: "Web Designing Lab",
+        description:
+          "Started focusing more on HTML development, converting website designs into structured web pages and working on page layouts and frontend elements.",
+      },
+      {
+        role: "Web Designer",
+        company: "Futuristic Software",
+        description:
+          "Worked on website designing using Adobe Photoshop (PSD), creating website layouts and converting design concepts into HTML pages.",
+      },
+      {
+        role: "Web Designer",
+        company: "Fennel Infotech",
+        description:
+          "Worked on website designing and creating PSD layouts using Adobe Photoshop, focusing on visual presentation, website structure and user-friendly designs.",
+      },
     ],
   },
 ];

@@ -2,19 +2,19 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Featured Projects",
+  title: "Web Development Portfolio",
 
   description:
-    "Selected WordPress, Shopify, React.js and Next.js projects by Ashwani Shukla, with the role played and technologies used on each.",
+      "Explore Ashwani Shukla's web development portfolio featuring WordPress websites, Shopify stores, React.js, Next.js and custom frontend projects.",
 
   alternates: {
     canonical: "/portfolio",
   },
 
   openGraph: {
-    title: "Featured Projects | Ashwani Shukla",
+    title: "Web Development Portfolio | Ashwani Shukla",
     description:
-      "Selected WordPress, Shopify, React.js and Next.js projects by Ashwani Shukla.",
+      "Explore Ashwani Shukla's web development portfolio featuring WordPress websites, Shopify stores, React.js, Next.js and custom frontend projects.",
     url: "/portfolio",
     type: "website",
   },

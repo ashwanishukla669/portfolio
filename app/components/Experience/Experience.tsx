@@ -1,61 +1,62 @@
-import { FiArrowUpRight } from "react-icons/fi";
-import { SectionHeader } from "../ui/SectionHeader";
+import { FiDownload } from "react-icons/fi";
+import { ButtonLink } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
+import { Section } from "../ui/Section";
+import { SectionHeader } from "../ui/SectionHeader";
+import { YEARS_EXPERIENCE } from "../../data/profile";
 import { experience } from "../../data/experience";
 
 export const Experience = () => {
   return (
-    <section
-      id="experience"
-      className="relative scroll-mt-[70px] py-10 sm:py-12 lg:scroll-mt-0 lg:py-14"
-    >
-      <SectionHeader label="Career" title="Professional" accent="Experience" />
+    <Section id="experience" alt>
+      <SectionHeader label="Career" title="Professional" accent="Experience">
+        <p>
+          A journey of {YEARS_EXPERIENCE} years in web design and development.
+          Over the years, I have worked on different website development
+          projects, from WordPress websites and Shopify stores to WooCommerce
+          solutions and responsive frontend development.
+        </p>
+      </SectionHeader>
 
-      <ol className="max-w-[900px] space-y-10 border-l border-gray-800 pl-6 sm:pl-8">
-        {experience.map((job, index) => (
-          <li key={`${job.role}-${job.period}`}>
-            <Reveal className="relative">
-              {/* Timeline dot: filled for the current role */}
-              <span
-                aria-hidden="true"
-                className={`absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-emerald-400 sm:-left-[39px] ${
-                  index === 0 ? "bg-emerald-400" : "bg-[#111821]"
-                }`}
-              />
-
-              <p className="mb-1 text-sm font-semibold text-emerald-400">
-                {job.period}
-                {job.location ? ` · ${job.location}` : ""}
+      <ol className="space-y-8">
+        {experience.map((stage) => (
+          <li key={stage.period}>
+            <Reveal className="grid gap-3 md:grid-cols-[180px_1fr] md:gap-6">
+              <p className="font-heading text-lg font-semibold text-primary md:pt-6">
+                {stage.period}
               </p>
 
-              <h3 className="text-[17px] font-semibold leading-6 text-white sm:text-[18px]">
-                {job.role}
-              </h3>
-
-              <p className="mb-4 mt-1 text-[15px] leading-7 text-gray-300">
-                {job.companies.join("  ·  ")}
-              </p>
-
-              <ul className="list-disc space-y-2 pl-5 text-[15px] leading-7 text-gray-200 marker:text-emerald-400">
-                {job.points.map((point) => (
-                  <li key={point}>{point}</li>
+              <div className="divide-y divide-line rounded-xl border border-line bg-white px-6 shadow-sm">
+                {stage.jobs.map((job) => (
+                  <div key={job.company} className="py-6">
+                    <h3 className="text-lg font-semibold leading-7 text-ink">
+                      {job.role}
+                    </h3>
+                    <p className="mb-2 text-[15px] font-medium text-ink">
+                      {job.company}
+                    </p>
+                    <p className="max-w-[760px] text-[15px] leading-7 text-muted">
+                      {job.description}
+                    </p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </Reveal>
           </li>
         ))}
       </ol>
 
-      <Reveal className="mt-6">
-        <a
+      <Reveal className="mt-8 md:pl-[204px]">
+        <ButtonLink
           href="/pdf/resume.pdf"
           download="Ashwani_Shukla_Resume.pdf"
-          className="inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-emerald-400 transition-colors duration-200 hover:text-emerald-300"
+          variant="secondary"
+          className="w-full sm:w-auto"
         >
+          <FiDownload size={18} aria-hidden="true" />
           Download Full Resume
-          <FiArrowUpRight size={17} />
-        </a>
+        </ButtonLink>
       </Reveal>
-    </section>
+    </Section>
   );
 };

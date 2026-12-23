@@ -1,30 +1,34 @@
 
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "./components/Sidebar";
-import MobileNavbar from "./components/MobileNavbar";
+import { Header } from "./components/Header";
+import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/ui/BackToTop";
-import { YEARS_EXPERIENCE } from "./data/profile";
+import { SITE_URL, YEARS_EXPERIENCE } from "./data/profile";
 
-const siteUrl = "https://ashwanidev.vercel.app";
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+  display: "swap",
+});
 
-const lato = Lato({
-  weight: ["400", "700", "900"],
-  variable: "--font-lato",
+const poppins = Poppins({
+  weight: ["600", "700"],
+  variable: "--font-poppins",
   subsets: ["latin"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(SITE_URL),
 
   title: {
-    default: "Ashwani Shukla | Senior Front-End Engineer",
+    default: "Ashwani Shukla | Sr. Frontend Developer",
     template: "%s | Ashwani Shukla",
   },
 
-  description: `Ashwani Shukla is a Senior Front-End Engineer with ${YEARS_EXPERIENCE} years of experience in React.js, Next.js, WordPress and Shopify. Currently looking for full-time opportunities.`,
+  description: `Ashwani Shukla is a Sr. Frontend Developer in Rohini, Delhi, with ${YEARS_EXPERIENCE} years of experience in WordPress, Shopify, WooCommerce, React.js and Next.js. Open to full-time opportunities.`,
 
   verification: {
     google: "2pQR60GtHFhoVuyHtimQWkAU5ektx67N4br2xDPNK40",
@@ -35,10 +39,8 @@ export const metadata: Metadata = {
   keywords: [
     "Ashwani Shukla",
     "Front-End Developer",
-    "Senior Front-End Engineer",
     "React Developer",
     "Next.js Developer",
-    "TypeScript Developer",
     "WordPress Developer",
     "Shopify Developer",
     "Elementor Developer",
@@ -49,7 +51,7 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Ashwani Shukla",
-      url: siteUrl,
+      url: SITE_URL,
     },
   ],
 
@@ -57,10 +59,10 @@ export const metadata: Metadata = {
   publisher: "Ashwani Shukla",
 
   robots: {
-    index: false,
+    index: true,
     follow: true,
     googleBot: {
-      index: false,
+      index: true,
       follow: true,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -71,17 +73,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: siteUrl,
+    url: SITE_URL,
     siteName: "Ashwani Shukla Portfolio",
-    title: "Ashwani Shukla | Senior Front-End Engineer",
+    title: "Ashwani Shukla | Sr. Frontend Developer",
     description:
-      "Senior Front-End Engineer specializing in React.js, Next.js, WordPress and Shopify. Explore my projects and experience. Open to full-time opportunities.",
+      "Sr. Frontend Developer in Rohini, Delhi, working with WordPress, Shopify, React.js and Next.js. Explore my projects and experience. Open to full-time opportunities.",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Ashwani Shukla | Senior Front-End Engineer",
-    description: `Senior Front-End Engineer with ${YEARS_EXPERIENCE} years of experience, open to full-time opportunities.`,
+    title: "Ashwani Shukla | Sr. Frontend Developer",
+    description: `Sr. Frontend Developer with ${YEARS_EXPERIENCE} years of experience, open to full-time opportunities.`,
   },
 
   category: "technology",
@@ -96,24 +98,11 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
-        className={`${lato.variable} antialiased`}
+        className={`${inter.variable} ${poppins.variable} antialiased`}
       >
-        <div className="flex flex-col lg:flex-row min-h-[calc(100vh-70px)] lg:min-h-screen pt-[70px] lg:pt-0">
-          <div className="hidden lg:flex">
-            <Sidebar />
-          </div>
-
-          {/* Mobile Navbar */}
-          <div className="lg:hidden flex">
-            <MobileNavbar />
-          </div>
-
-          <main className="bg-[#111821] flex-1">
-            <div className="lg:max-w-[1140px] 2xl:max-w-[1240px] w-full mx-auto px-4 md:px-10">
-              {children}
-            </div>
-          </main>
-        </div>
+        <Header />
+        <main className="pt-[73px]">{children}</main>
+        <Footer />
 
         <BackToTop />
       </body>

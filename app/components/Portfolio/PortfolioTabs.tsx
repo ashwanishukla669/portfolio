@@ -8,9 +8,9 @@ type Props = {
 
 const tabs = [
   { value: "all", label: "All Projects" },
-  { value: "wordPress", label: "WordPress" },
-  { value: "shopify", label: "Shopify" },
   { value: "react", label: "React / Next.js" },
+  { value: "shopify", label: "Shopify" },
+  { value: "wordPress", label: "WordPress" },
   { value: "static", label: "Static Websites" },
 ];
 
@@ -34,14 +34,14 @@ export const PortfolioTabs = ({
             onClick={() => setActive(tab.value)}
             aria-pressed={isActive}
             className={`
-              rounded-full border px-5 py-2.5
+              rounded-lg border px-5 min-h-[44px]
               text-[13px] font-semibold
-              transition-all duration-200
+              transition-colors duration-200
               sm:text-[14px]
               ${
                 isActive
-                  ? "border-emerald-500 bg-emerald-500 text-[#020617]"
-                  : "border-gray-700 bg-[#1e293b] text-gray-200 hover:border-emerald-400 hover:text-emerald-400"
+                  ? "border-primary bg-primary text-white"
+                  : "border-line bg-white text-ink hover:border-primary hover:text-primary"
               }
             `}
           >

@@ -1,78 +1,45 @@
-
-"use client";
-
-import { Button } from "../components/ui/Button";
-import { FaLocationArrow } from "react-icons/fa";
+import { FiArrowRight, FiArrowUpRight } from "react-icons/fi";
 import PortfolioCards from "../components/Portfolio/PortfolioCards";
-import { useRouter } from "next/navigation";
-import { FiArrowUpRight } from "react-icons/fi";
+import { ButtonLink } from "../components/ui/Button";
+import { Section } from "../components/ui/Section";
+import { SectionHeader } from "../components/ui/SectionHeader";
 
 export default function PortfolioPage() {
-  const router = useRouter();
-
   return (
-    <section className="relative py-8 sm:py-10 lg:py-12">
-
-      {/* Page Header */}
-      <div className="mb-10 max-w-[850px]">
-
-        {/* Section Label */}
-        <div className="mb-4 flex items-center gap-3">
-          <span className="h-0.5 w-8 bg-emerald-400" />
-
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
-            My Selected Work
-          </span>
-        </div>
-
-        {/* Main Heading */}
-        <h1 className="mb-5 text-[32px] font-bold leading-tight tracking-tight text-white sm:text-[40px]">
-          Featured{" "}
-          <span className="text-emerald-400">
-            Projects
-          </span>
-        </h1>
-
-        {/* Description */}
-        <p className="max-w-[800px] text-[15px] leading-7 text-gray-200 sm:text-[16px] sm:leading-8">
-          A selection of websites I&apos;ve worked on as a
-          front-end developer, using WordPress, Shopify, and
-          React.js / Next.js. Each project shows my role and
-          the technologies I used.
+    <Section>
+      <SectionHeader
+        as="h1"
+        label="My Work"
+        title="My Development"
+        accent="Experience"
+      >
+        <p>
+          This web development portfolio showcases selected projects featuring
+          WordPress websites, Shopify stores, WooCommerce solutions and modern
+          frontend technologies like React.js and Next.js. The projects
+          highlight my experience in building responsive layouts, clean
+          interfaces and user-friendly web experiences.
         </p>
 
-        {/* Actions */}
-        <div className="mt-7 flex flex-wrap items-center gap-5">
-
-          {/* Contact */}
-          <Button
-            onClick={() => router.push("/contact")}
-            icon={<FaLocationArrow size={17} />}
-            variant="primary"
-          >
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="/contact">
             Contact Me
-          </Button>
+            <FiArrowRight size={18} aria-hidden="true" />
+          </ButtonLink>
 
-          {/* View Resume PDF */}
-          <a
+          <ButtonLink
             href="/pdf/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-gray-200 transition-colors hover:text-emerald-400"
+            variant="secondary"
           >
             View My Resume
-            <FiArrowUpRight size={17} />
-          </a>
-
+            <FiArrowUpRight size={18} aria-hidden="true" />
+          </ButtonLink>
         </div>
-      </div>
+      </SectionHeader>
 
-      {/* Divider */}
-      <div className="mb-10 h-px w-full bg-gray-800" />
-
-      {/* Portfolio Cards */}
       <PortfolioCards />
-
-    </section>
+    </Section>
   );
 }

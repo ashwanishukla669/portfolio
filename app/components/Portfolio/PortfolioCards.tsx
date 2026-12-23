@@ -8,7 +8,7 @@ import { projects } from "@/app/data/projects";
 import { PortfolioTabs } from "@/app/components/Portfolio/PortfolioTabs";
 import { FiExternalLink } from "react-icons/fi";
 
-const PROJECTS_PER_PAGE = 6;
+const PROJECTS_PER_PAGE = 8;
 
 const categoryLabels: Record<string, string> = {
   wordPress: "WordPress",
@@ -17,8 +17,8 @@ const categoryLabels: Record<string, string> = {
   static: "Static Website",
 };
 
-// Shown as "My role" when a project has no specific role set in projects.ts.
-const defaultRoles: Record<string, string> = {
+// Shown as "My role" on each card.
+const roles: Record<string, string> = {
   wordPress: "WordPress Developer",
   shopify: "Shopify Developer",
   react: "Front-End Developer",
@@ -30,23 +30,16 @@ export default function PortfolioCards() {
   const [currentPage, setCurrentPage] = useState(1);
   const topRef = useRef<HTMLDivElement>(null);
 
-  // Filter and sort projects by latest date
-  const filteredProjects = useMemo(() => {
-    const filtered =
+  // Projects keep the order they have in projects.ts
+  const filteredProjects = useMemo(
+    () =>
       activeTab === "all"
         ? projects
         : projects.filter(
             (project) => project.category === activeTab
-          );
-
-    return [...filtered].sort((a, b) => {
-      const dateDifference =
-        new Date(b.date).getTime() - new Date(a.date).getTime();
-
-      // Newest project first; for equal dates, higher ID first.
-      return dateDifference !== 0 ? dateDifference : b.id - a.id;
-    });
-  }, [activeTab]);
+          ),
+    [activeTab]
+  );
 
   // Pagination calculations
   const totalPages = Math.ceil(
@@ -90,7 +83,7 @@ export default function PortfolioCards() {
   };
 
   return (
-    <div ref={topRef} className="w-full scroll-mt-24">
+    <div ref={topRef} className="w-full scroll-mt-[96px]">
 
       {/* Category Filters */}
       <PortfolioTabs
@@ -100,9 +93,9 @@ export default function PortfolioCards() {
 
       {/* Project Count */}
       <div className="mt-7 flex items-center justify-between">
-        <p className="text-sm text-gray-200">
+        <p className="text-sm text-ink">
           Showing{" "}
-          <span className="font-semibold text-emerald-400">
+          <span className="font-semibold text-primary">
             {currentProjects.length}
           </span>{" "}
           of {filteredProjects.length} projects
@@ -119,18 +112,16 @@ export default function PortfolioCards() {
               style={{ "--delay": `${index * 80}ms` } as React.CSSProperties}
               className="
                 anim-fade-up group flex h-full flex-col
-                overflow-hidden rounded-2xl
-                border border-gray-800
-                bg-[#111c29]
-                transition-all duration-300
-                hover:-translate-y-1
-                hover:border-emerald-500/40
-                hover:shadow-[0_12px_35px_rgba(0,0,0,0.25)]
+                overflow-hidden rounded-xl
+                border border-line
+                bg-white
+                shadow-sm transition-colors duration-200
+                hover:border-primary/40
               "
             >
 
               {/* Project Image */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-900">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-alt">
                 <Image
                   src={project.image}
                   alt={`${project.title} website preview`}
@@ -138,21 +129,18 @@ export default function PortfolioCards() {
                   sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 500px"
                   className="
                     object-cover object-top
-                    transition-transform duration-500
-                    group-hover:scale-105
                   "
                 />
 
                 {/* Category Badge */}
                 <div
                   className="
-                    absolute left-4 top-4
-                    rounded-md border border-white/10
-                    bg-[#020617]/90
+                    absolute bottom-4 left-4
+                    rounded-md border border-line
+                    bg-white
                     px-3 py-1.5
                     text-xs font-semibold
-                    text-emerald-400
-                    backdrop-blur-sm
+                    text-primary
                   "
                 >
                   {categoryLabels[project.category] ??
@@ -164,45 +152,32 @@ export default function PortfolioCards() {
               <div className="flex flex-1 flex-col p-5 sm:p-6">
 
                 {/* Project Title */}
-                <h3 className="mb-3 text-[19px] font-semibold leading-snug text-white sm:text-xl">
+                <h3 className="mb-3 text-[19px] font-semibold leading-snug text-ink sm:text-xl">
                   {project.title}
                 </h3>
 
                 {/* Description */}
                 <p
                   className="
-                    mb-5 line-clamp-4
+                    mb-5
                     text-[15px] leading-7
-                    text-gray-200
+                    text-muted
                   "
                 >
                   {project.description}
                 </p>
 
                 {/* Technology Badges */}
-                {"technologies" in project &&
-                  Array.isArray(project.technologies) &&
-                  project.technologies.length > 0 && (
-                    <div className="mb-5 flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span
-                          key={tech}
-                          className="
-                            rounded-md
-                            border border-gray-700
-                            bg-[#1e293b]
-                            px-2.5 py-1.5
-                            text-[12px] font-medium
-                            text-gray-200
-                            transition-colors duration-200
-                            group-hover:border-emerald-500/30
-                          "
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                <div className="mb-5 flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-md border border-line px-2.5 py-1 text-[13px] font-medium text-ink"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
 
                 {/* Footer */}
                 <div
@@ -210,18 +185,14 @@ export default function PortfolioCards() {
                     mt-auto flex flex-wrap
                     items-center justify-between
                     gap-3 border-t
-                    border-gray-700/60 pt-4
+                    border-line pt-4
                   "
                 >
 
                   {/* Developer Role */}
-                  <span className="text-xs font-medium text-gray-200">
-                    <span className="text-gray-400">My role: </span>
-                    {"role" in project &&
-                    typeof project.role === "string"
-                      ? project.role
-                      : defaultRoles[project.category] ??
-                        "Front-End Developer"}
+                  <span className="text-xs font-medium text-ink">
+                    <span className="text-muted">My role: </span>
+                    {roles[project.category]}
                   </span>
 
                   {/* Live Website Link */}
@@ -232,9 +203,9 @@ export default function PortfolioCards() {
                     className="
                       -my-3 inline-flex items-center gap-2 py-3
                       text-sm font-semibold
-                      text-emerald-400
+                      text-primary
                       transition-colors
-                      hover:text-emerald-300
+                      hover:text-primary-dark
                     "
                     aria-label={`Visit ${project.title} website`}
                   >
@@ -249,8 +220,8 @@ export default function PortfolioCards() {
         </div>
       ) : (
         /* Empty State */
-        <div className="mt-8 rounded-xl border border-gray-800 p-10 text-center">
-          <p className="text-gray-200">
+        <div className="mt-8 rounded-xl border border-line p-10 text-center">
+          <p className="text-ink">
             No projects found in this category.
           </p>
         </div>
@@ -277,12 +248,12 @@ export default function PortfolioCards() {
             disabled={safeCurrentPage === 1}
             className="
               inline-flex min-h-11 items-center lg:min-h-0
-              rounded-lg border border-gray-700
+              rounded-lg border border-line
               px-4 py-2 text-sm font-medium
-              text-gray-200
+              text-ink
               transition-colors
-              hover:border-emerald-500
-              hover:text-emerald-400
+              hover:border-primary
+              hover:text-primary
               disabled:cursor-not-allowed
               disabled:opacity-40
             "
@@ -312,8 +283,8 @@ export default function PortfolioCards() {
                 transition-colors
                 ${
                   safeCurrentPage === page
-                    ? "border-emerald-500 bg-emerald-500 text-[#020617]"
-                    : "border-gray-700 text-gray-200 hover:border-emerald-500 hover:text-emerald-400"
+                    ? "border-primary bg-primary text-white"
+                    : "border-line text-ink hover:border-primary hover:text-primary"
                 }
               `}
             >
@@ -335,12 +306,12 @@ export default function PortfolioCards() {
             disabled={safeCurrentPage === totalPages}
             className="
               inline-flex min-h-11 items-center lg:min-h-0
-              rounded-lg border border-gray-700
+              rounded-lg border border-line
               px-4 py-2 text-sm font-medium
-              text-gray-200
+              text-ink
               transition-colors
-              hover:border-emerald-500
-              hover:text-emerald-400
+              hover:border-primary
+              hover:text-primary
               disabled:cursor-not-allowed
               disabled:opacity-40
             "
