@@ -62,12 +62,10 @@ export const Header = () => {
   }, [open]);
 
   const isActive = (item: NavItem) =>
-    item.section
-      ? pathName === "/" && activeSection === item.section
-      : pathName === item.href;
+    pathName === "/" && activeSection === item.section;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-accent text-ink">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white text-ink">
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link href="/" onClick={() => setOpen(false)} className="py-1">
           <span className="block font-heading text-xl font-bold leading-6">
@@ -84,9 +82,9 @@ export const Header = () => {
               <li key={item.label}>
                 <Link
                   href={item.href}
-                  aria-current={isActive(item) ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 text-[15px] font-medium decoration-2 underline-offset-8 hover:underline ${
-                    isActive(item) ? "underline decoration-2 underline-offset-8" : ""
+                  aria-current={isActive(item) ? "location" : undefined}
+                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 text-[15px] font-medium decoration-accent decoration-[3px] underline-offset-8 hover:underline ${
+                    isActive(item) ? "underline decoration-accent decoration-[3px] underline-offset-8" : ""
                   }`}
                 >
                   {item.label}
@@ -124,18 +122,18 @@ export const Header = () => {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-accent lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-white lg:hidden"
         >
           <div className="container-page py-4">
             <ul className="mb-6">
               {NAV_ITEMS.map((item) => (
-                <li key={item.label} className="border-b border-ink/25">
+                <li key={item.label} className="border-b border-line">
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    aria-current={isActive(item) ? "page" : undefined}
+                    aria-current={isActive(item) ? "location" : undefined}
                     className={`flex min-h-[60px] items-center font-heading text-2xl font-bold ${
-                      isActive(item) ? "underline decoration-2 underline-offset-8" : ""
+                      isActive(item) ? "underline decoration-accent decoration-[3px] underline-offset-8" : ""
                     }`}
                   >
                     {item.label}

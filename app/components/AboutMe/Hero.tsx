@@ -1,54 +1,45 @@
 import Image from "next/image";
-import { FiArrowRight, FiDownload } from "react-icons/fi";
+import { FiArrowDown, FiDownload } from "react-icons/fi";
 import { ButtonLink } from "../ui/Button";
-import { JOB_TITLE, LOCATION, YEARS_EXPERIENCE } from "../../data/profile";
+import { JOB_TITLE, YEARS_EXPERIENCE } from "../../data/profile";
 
-const facts = [
-  { value: YEARS_EXPERIENCE, label: "years of experience" },
-  { value: "50+", label: "projects delivered" },
-  { value: "OMLogic", label: "current company" },
-  { value: "Delhi", label: LOCATION },
+// Real project screenshots the photo points at
+const shots = [
+  {
+    src: "/portfolio/koalakingdom.jpg",
+    className: "bottom-[50%] left-[56%] w-[62%] sm:left-[47%] sm:w-[46%] rotate-[5deg] lg:bottom-[52%] lg:left-[58%] lg:w-[66%]",
+  },
+  {
+    src: "/portfolio/kg-cover.jpg",
+    className: "bottom-[18%] left-[66%] w-[62%] sm:left-[54%] sm:w-[46%] -rotate-[4deg] lg:bottom-[24%] lg:left-[68%] lg:w-[66%]",
+  },
 ];
 
 export default function Hero() {
   return (
-    <section id="home" className="scroll-mt-[72px] overflow-hidden bg-accent">
-      <div className="container-page grid lg:grid-cols-12 lg:gap-8">
-        {/* The photo points at the headline, so it sits on its left on desktop */}
-        <div className="relative order-2 mx-auto mt-8 w-full max-w-[400px] self-end lg:order-1 lg:col-span-5 lg:mt-6 lg:max-w-[500px]">
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 aspect-square translate-y-[18%] rounded-full bg-accent-deep"
-          />
-          <Image
-            src="/ashwani-cutout.webp"
-            alt="Ashwani Shukla"
-            width={445}
-            height={510}
-            priority
-            sizes="(max-width: 1023px) 400px, 500px"
-            className="relative block h-auto w-full"
-          />
-        </div>
-
-        <div className="order-1 self-center pt-10 lg:order-2 lg:col-span-7 lg:py-16 lg:pl-6">
+    <section
+      id="home"
+      className="scroll-mt-[72px] overflow-hidden bg-accent text-ink"
+    >
+      <div className="container-page grid lg:min-h-[min(720px,calc(100svh-72px))] lg:grid-cols-2 lg:gap-6">
+        <div className="self-center pt-10 lg:py-16">
           <p className="anim-fade-up mb-5 text-lg font-semibold">
             Ashwani Shukla, {JOB_TITLE}
           </p>
 
-          <h1 className="anim-fade-up mb-6 text-[42px] font-bold leading-[1.02] tracking-tight [--delay:80ms] sm:text-[60px] xl:text-[76px]">
+          <h1 className="anim-fade-up mb-6 text-[42px] font-extrabold leading-[1.02] tracking-[-0.02em] [word-spacing:0.06em] [--delay:80ms] sm:text-[60px] xl:text-[72px]">
             I build websites and online stores that work on every screen.
           </h1>
 
-          <p className="anim-fade-up mb-8 max-w-[560px] text-lg leading-8 [--delay:160ms]">
-            WordPress, Shopify and WooCommerce sites, plus React.js and Next.js
-            frontends. I am open to full-time roles.
+          <p className="anim-fade-up mb-8 max-w-[520px] text-lg leading-8 [--delay:160ms]">
+            {YEARS_EXPERIENCE} years of WordPress, Shopify and WooCommerce, plus
+            React.js and Next.js frontends. I am open to full-time roles.
           </p>
 
           <div className="anim-fade-up flex flex-col gap-3 [--delay:240ms] sm:flex-row">
-            <ButtonLink href="/portfolio">
+            <ButtonLink href="/#work">
               See my projects
-              <FiArrowRight size={19} aria-hidden="true" />
+              <FiArrowDown size={19} aria-hidden="true" />
             </ButtonLink>
             <ButtonLink
               href="/pdf/resume.pdf"
@@ -60,19 +51,35 @@ export default function Hero() {
             </ButtonLink>
           </div>
         </div>
-      </div>
 
-      <div className="relative bg-ink text-white">
-        <dl className="container-page grid grid-cols-2 gap-x-6 gap-y-7 py-8 lg:grid-cols-4 lg:py-10">
-          {facts.map((fact) => (
-            <div key={fact.label} className="flex flex-col-reverse justify-end">
-              <dt className="mt-1 text-[15px] text-white/75">{fact.label}</dt>
-              <dd className="font-heading text-[30px] font-bold leading-none text-accent lg:text-[40px]">
-                {fact.value}
-              </dd>
+        {/* The photo stands in front and points at the project screenshots */}
+        <div className="relative mt-10 h-[360px] sm:h-[480px] lg:mt-0 lg:h-auto">
+          {shots.map((shot) => (
+            <div
+              key={shot.src}
+              aria-hidden="true"
+              className={`absolute aspect-[5/4] overflow-hidden rounded-xl border-4 border-white ${shot.className}`}
+            >
+              <Image
+                src={shot.src}
+                alt=""
+                fill
+                priority
+                sizes="(max-width: 1023px) 62vw, 460px"
+                className="object-cover object-top"
+              />
             </div>
           ))}
-        </dl>
+          <Image
+            src="/ashwani-cutout.webp"
+            alt="Ashwani Shukla pointing at two finished websites"
+            width={445}
+            height={510}
+            priority
+            sizes="(max-width: 1023px) 420px, 480px"
+            className="absolute bottom-0 left-[-6%] h-full w-auto max-w-none lg:left-[-2%] lg:h-[min(540px,86%)]"
+          />
+        </div>
       </div>
     </section>
   );

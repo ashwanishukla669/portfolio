@@ -7,6 +7,14 @@ const nextConfig: NextConfig = {
     root: process.cwd(),
   },
 
+  // The site is one page now; old addresses go to the matching section.
+  async redirects() {
+    return [
+      { source: "/portfolio", destination: "/#work", permanent: false },
+      { source: "/contact", destination: "/#contact", permanent: false },
+    ];
+  },
+
   // Keep every URL (pages, images and the resume PDF) out of search engines.
   async headers() {
     return [

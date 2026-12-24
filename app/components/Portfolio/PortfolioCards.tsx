@@ -18,14 +18,22 @@ export default function PortfolioCards() {
     <>
       <PortfolioTabs active={activeTab} setActive={setActiveTab} />
 
-      <h2 className="sr-only" aria-live="polite">
+      <p className="sr-only" aria-live="polite">
         {visible.length} projects
-      </h2>
+      </p>
 
-      <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-y-20">
-        {visible.map((project) => (
-          <div key={project.id} className="anim-fade-up">
-            <ProjectCard project={project} detailed />
+      {/* Rows alternate: wide + narrow, then narrow + wide */}
+      <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-16">
+        {visible.map((project, index) => (
+          <div
+            key={project.id}
+            className={`anim-fade-up ${
+              index % 4 === 0 || index % 4 === 3
+                ? "lg:col-span-7"
+                : "lg:col-span-5"
+            }`}
+          >
+            <ProjectCard project={project} />
           </div>
         ))}
       </div>

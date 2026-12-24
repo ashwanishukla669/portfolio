@@ -9,9 +9,9 @@ const facts = [
 ];
 
 export const About = () => (
-  <Section id="about" tone="ink">
+  <Section id="about">
     <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:col-span-6 lg:aspect-square">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-6 lg:aspect-square">
         <Image
           src="/profile-pic.webp"
           alt="Ashwani Shukla at a desk"
@@ -22,10 +22,10 @@ export const About = () => (
       </div>
 
       <div className="lg:col-span-6">
-        <h2 className="mb-6 text-[34px] font-bold leading-[1.05] tracking-tight sm:text-[44px] lg:text-[52px]">
+        <h2 className="mb-6 text-[36px] font-extrabold leading-[1.05] tracking-[-0.02em] [word-spacing:0.06em] sm:text-[48px] lg:text-[56px]">
           Building for the web since 2013
         </h2>
-        <p className="mb-8 max-w-[560px] text-lg leading-8 text-white/80">
+        <p className="mb-8 max-w-[560px] text-lg leading-8 text-muted">
           I am based in Rohini, Delhi, and have {YEARS_EXPERIENCE} years of
           experience with WordPress, Shopify and modern frontend technologies.
           I focus on responsive websites, customised platforms and pages that
@@ -34,8 +34,8 @@ export const About = () => (
         <dl className="grid gap-6 sm:grid-cols-2">
           {facts.map((fact) => (
             <div key={fact.label}>
-              <dt className="mb-1 font-semibold text-accent">{fact.label}</dt>
-              <dd className="leading-7 text-white/80">{fact.value}</dd>
+              <dt className="mb-1 font-semibold text-primary">{fact.label}</dt>
+              <dd className="leading-7 text-muted">{fact.value}</dd>
             </div>
           ))}
         </dl>

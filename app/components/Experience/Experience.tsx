@@ -5,8 +5,11 @@ import { Section } from "../ui/Section";
 import { SectionHeader } from "../ui/SectionHeader";
 import { experience } from "../../data/experience";
 
+// The first entry in experience.ts is the current job; it gets the large panel.
+const [current, ...earlier] = experience;
+
 export const Experience = () => (
-  <Section id="experience">
+  <Section id="experience" tone="ink">
     <SectionHeader title="Where I have worked">
       <p>
         I started as a web designer working in Photoshop, moved into HTML, and
@@ -14,46 +17,55 @@ export const Experience = () => (
       </p>
     </SectionHeader>
 
-    <ol className="space-y-12 lg:space-y-16">
-      {experience.map((stage, index) => (
-        <li key={stage.period}>
-          <Reveal className="grid gap-5 lg:grid-cols-12 lg:gap-8">
-            <p className="lg:col-span-4">
-              <span
-                className={`inline-block rounded-full px-5 py-2 font-heading text-xl font-bold ${
-                  index === 0 ? "bg-accent" : "bg-alt"
-                }`}
-              >
-                {stage.period}
-              </span>
-            </p>
+    <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <Reveal className="self-start lg:sticky lg:top-[120px] lg:col-span-5">
+        <div className="rounded-xl bg-accent p-7 text-ink sm:p-9">
+          <p className="mb-12 text-lg font-semibold lg:mb-24">
+            {current.period}
+          </p>
+          {current.jobs.map((job) => (
+            <div key={job.company}>
+              <h3 className="text-[32px] font-extrabold leading-[1.05] tracking-tight sm:text-[40px]">
+                {job.company}
+              </h3>
+              <p className="mt-3 text-lg font-semibold">{job.role}</p>
+              <p className="mt-3 text-base leading-7">{job.description}</p>
+            </div>
+          ))}
+        </div>
+      </Reveal>
 
-            <div className="space-y-9 lg:col-span-8">
+      <div className="space-y-12 lg:col-span-7">
+        {earlier.map((stage) => (
+          <Reveal key={stage.period}>
+            <p className="mb-5 text-lg font-semibold text-accent">
+              {stage.period}
+            </p>
+            <div className="space-y-8">
               {stage.jobs.map((job) => (
                 <div key={job.company}>
                   <h3 className="text-2xl font-bold leading-tight tracking-tight">
                     {job.company}
                   </h3>
                   <p className="mt-1 text-base font-semibold">{job.role}</p>
-                  <p className="mt-2 max-w-[640px] text-base leading-7 text-muted">
+                  <p className="mt-2 max-w-[640px] text-base leading-7 text-white/75">
                     {job.description}
                   </p>
                 </div>
               ))}
             </div>
           </Reveal>
-        </li>
-      ))}
-    </ol>
+        ))}
 
-    <ButtonLink
-      href="/pdf/resume.pdf"
-      download="Ashwani_Shukla_Resume.pdf"
-      variant="secondary"
-      className="mt-12 lg:mt-16"
-    >
-      <FiDownload size={18} aria-hidden="true" />
-      Download full resume
-    </ButtonLink>
+        <ButtonLink
+          href="/pdf/resume.pdf"
+          download="Ashwani_Shukla_Resume.pdf"
+          variant="accent"
+        >
+          <FiDownload size={18} aria-hidden="true" />
+          Download full resume
+        </ButtonLink>
+      </div>
+    </div>
   </Section>
 );

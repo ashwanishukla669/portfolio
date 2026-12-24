@@ -2,21 +2,20 @@
 
 /* Design tokens. Change a colour or font here and the whole site updates. */
 @theme {
-  --color-accent: #d5d6d8;
-  --color-accent-deep: #b3b5b9;
-  --color-primary: #2b2d30;
-  --color-primary-dark: #000000;
-  --color-ink: #111213;
-  --color-muted: #55585c;
-  --color-line: #d9dadc;
-  --color-alt: #f3f3f4;
+  --color-accent: #ff6f43;
+  --color-primary: #7a2560;
+  --color-primary-dark: #57163f;
+  --color-ink: #26101f;
+  --color-muted: #63505d;
+  --color-line: #ddd3dc;
+  --color-soft: #f3edf6;
   --color-success: #17803d;
   --color-danger: #c81e1e;
 }
 
 @theme inline {
   --font-sans: var(--font-body), sans-serif;
-  --font-heading: var(--font-display), sans-serif;
+  --font-heading: var(--font-body), sans-serif;
 }
 
 :root {
@@ -32,7 +31,7 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-display), sans-serif;
+  font-family: var(--font-body), sans-serif;
   text-wrap: balance;
 }
 

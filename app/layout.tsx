@@ -1,20 +1,14 @@
 
 import type { Metadata } from "next";
-import { Funnel_Display, Funnel_Sans } from "next/font/google";
+import { Rethink_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/ui/BackToTop";
 import { SITE_URL, YEARS_EXPERIENCE } from "./data/profile";
 
-const body = Funnel_Sans({
+const body = Rethink_Sans({
   variable: "--font-body",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const display = Funnel_Display({
-  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
@@ -82,7 +76,7 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
-        className={`${body.variable} ${display.variable} antialiased`}
+        className={`${body.variable} antialiased`}
       >
         <Header />
         <main className="pt-[72px]">{children}</main>

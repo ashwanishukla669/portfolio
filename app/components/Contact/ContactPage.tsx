@@ -3,20 +3,13 @@
 
 import React, { useState, useRef } from "react";
 import {
-  FiLinkedin,
-  FiMail,
-  FiMapPin,
-  FiPhone,
   FiSend,
-  FiArrowUpRight,
   FiCheckCircle,
   FiAlertCircle,
 } from "react-icons/fi";
 import { Section } from "../ui/Section";
-import { PageHeader } from "../ui/PageHeader";
 import {
   EMAIL,
-  LOCATION,
   PHONE_DISPLAY,
   PHONE_LINK,
   YEARS_EXPERIENCE,
@@ -29,6 +22,17 @@ type ContactFormData = {
   subject: string;
   message: string;
 };
+
+const contacts = [
+  { label: "Call", text: PHONE_DISPLAY, href: PHONE_LINK, external: false },
+  { label: "Email", text: EMAIL, href: `mailto:${EMAIL}`, external: false },
+  {
+    label: "LinkedIn",
+    text: "linkedin.com/in/shuklaashwani",
+    href: "https://www.linkedin.com/in/shuklaashwani/",
+    external: true,
+  },
+];
 
 type FormStatus = "idle" | "success" | "error";
 
@@ -265,7 +269,7 @@ function validateField(
   }
 }
 
-export default function ContactPage() {
+export default function ContactSection() {
   const [formData, setFormData] =
     useState<ContactFormData>(initialForm);
 
@@ -479,7 +483,7 @@ export default function ContactPage() {
     ${
       errors[field]
         ? "border-danger focus:border-danger focus:ring-danger/20"
-        : "border-[#8a8d91] focus:border-ink focus:ring-ink"
+        : "border-[#8d7a87] focus:border-ink focus:ring-ink"
     }
   `;
 
@@ -499,159 +503,44 @@ export default function ContactPage() {
     ) : null;
 
   return (
-    <>
-      <PageHeader title="Let&apos;s talk">
-        <p>
-          I have {YEARS_EXPERIENCE} years of experience in WordPress, Shopify
-          and frontend development, and I am open to full-time roles. If you
-          are hiring, call, email or send a message here.
-        </p>
-      </PageHeader>
+    <Section id="contact" tone="accent">
+      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-6">
+          <h2 className="mb-6 text-[42px] font-extrabold leading-[1.02] tracking-[-0.02em] [word-spacing:0.06em] sm:text-[56px] xl:text-[68px]">
+            I am looking for my next full-time role.
+          </h2>
+          <p className="mb-10 max-w-[500px] text-lg leading-8">
+            I have {YEARS_EXPERIENCE} years of experience in WordPress, Shopify
+            and frontend development. If you are hiring, call, email or send a
+            message here.
+          </p>
 
-      <Section>
-      {/* Contact Layout */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        {/* Left Column */}
-        <div className="space-y-6 lg:col-span-5">
-          {/* Contact Information */}
-          <div className="rounded-2xl bg-alt p-6 sm:p-7">
-            <h2 className="mb-3 text-2xl font-bold text-ink">
-              Contact Information
-            </h2>
-
-            <p className="mb-7 text-base leading-7 text-muted">
-              Open to discussing frontend development,
-              WordPress, Shopify, and relevant career
-              opportunities.
-            </p>
-
-            {/* Phone and email */}
-            <a
-              href={PHONE_LINK}
-              className="group mb-6 flex items-start gap-4"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
-                <FiPhone size={21} />
-              </span>
-
-              <span className="min-w-0">
-                <span className="mb-1 block text-sm text-muted">
-                  Call
-                </span>
-
-                <span className="break-all text-base font-medium text-ink transition-colors group-hover:text-primary">
-                  {PHONE_DISPLAY}
-                </span>
-              </span>
-            </a>
-
-            <a
-              href={`mailto:${EMAIL}`}
-              className="group mb-6 flex items-start gap-4"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
-                <FiMail size={21} />
-              </span>
-
-              <span className="min-w-0">
-                <span className="mb-1 block text-sm text-muted">
-                  Email
-                </span>
-
-                <span className="break-all text-base font-medium text-ink transition-colors group-hover:text-primary">
-                  {EMAIL}
-                </span>
-              </span>
-            </a>
-
-            {/* LinkedIn */}
-            <a
-              href="https://www.linkedin.com/in/shuklaashwani/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group mb-6 flex items-start gap-4"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
-                <FiLinkedin size={21} />
-              </span>
-
-              <span className="min-w-0">
-                <span className="mb-1 block text-sm text-muted">
-                  LinkedIn
-                </span>
-
-                <span className="flex items-center gap-2 break-all text-base font-medium text-ink transition-colors group-hover:text-primary">
-                  linkedin.com/in/shuklaashwani
-                  <FiArrowUpRight className="shrink-0" />
-                </span>
-              </span>
-            </a>
-
-            {/* Location */}
-            <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
-                <FiMapPin size={21} />
-              </span>
-
-              <div>
-                <span className="mb-1 block text-sm text-muted">
-                  Location
-                </span>
-
-                <span className="text-base font-medium text-ink">
-                  {LOCATION}
-                </span>
+          <dl className="space-y-5">
+            {contacts.map((contact) => (
+              <div key={contact.label}>
+                <dt className="text-base">{contact.label}</dt>
+                <dd>
+                  <a
+                    href={contact.href}
+                    target={contact.external ? "_blank" : undefined}
+                    rel={contact.external ? "noopener noreferrer" : undefined}
+                    className="inline-block break-words py-1 text-xl font-bold underline decoration-ink/40 decoration-2 underline-offset-4 hover:decoration-ink sm:text-2xl"
+                  >
+                    {contact.text}
+                  </a>
+                </dd>
               </div>
-            </div>
-          </div>
-
-          {/* Availability Card */}
-          <div className="rounded-2xl bg-alt p-6 sm:p-7">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-success" />
-
-              <h3 className="text-lg font-semibold text-ink">
-                Open to Full-Time Roles
-              </h3>
-            </div>
-
-            <p className="mb-5 text-base leading-7 text-muted">
-              I&apos;m currently looking for a full-time
-              role. Interested in opportunities involving
-              WordPress, Shopify, React.js, Next.js,
-              and modern frontend development.
-            </p>
-
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a
-                href="https://www.linkedin.com/in/shuklaashwani/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-primary transition-colors hover:text-primary-dark"
-              >
-                Connect on LinkedIn
-                <FiArrowUpRight size={16} />
-              </a>
-
-              <a
-                href="/pdf/resume.pdf"
-                download="Ashwani_Shukla_Resume.pdf"
-                className="-my-3 inline-flex items-center gap-2 py-3 text-sm font-semibold text-primary transition-colors hover:text-primary-dark"
-              >
-                Download Resume
-                <FiArrowUpRight size={16} />
-              </a>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
 
         {/* Right Column: Contact Form */}
-        <div className="lg:col-span-7">
-          <div className="h-full rounded-2xl bg-alt p-6 sm:p-8">
+        <div className="lg:col-span-6">
+          <div className="rounded-xl bg-white p-6 sm:p-8">
             <div className="mb-7">
-              <h2 className="mb-2 text-2xl font-bold text-ink">
-                Send a Message
-              </h2>
+              <h3 className="mb-2 text-2xl font-bold text-ink">
+                Send a message
+              </h3>
 
               <p className="text-base leading-7 text-muted">
                 Share a few details about the role or
@@ -893,7 +782,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-      </Section>
-    </>
+    </Section>
   );
 }

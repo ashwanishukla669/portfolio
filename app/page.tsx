@@ -1,19 +1,20 @@
 import Hero from "./components/AboutMe/Hero";
-import { FeaturedWork } from "./components/Portfolio/FeaturedWork";
+import { Work } from "./components/Portfolio/Work";
 import { Skills } from "./components/Skills/Skills";
 import { Experience } from "./components/Experience/Experience";
 import { About } from "./components/About/About";
-import { LookingFor } from "./components/LookingFor/LookingFor";
+import ContactSection from "./components/Contact/ContactPage";
 
+// The whole portfolio is this one page. The menu scrolls to each section.
 export default function Page() {
   return (
     <>
       <Hero />
-      <FeaturedWork />
+      <Work />
       <Skills />
       <Experience />
       <About />
-      <LookingFor />
+      <ContactSection />
     </>
   );
 }
