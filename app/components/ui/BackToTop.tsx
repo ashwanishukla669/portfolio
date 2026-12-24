@@ -56,7 +56,7 @@ export const BackToTop = () => {
       onClick={goToTop}
       aria-label="Back to top"
       inert={!visible}
-      className={`group fixed bottom-4 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-lime shadow-lg shadow-ink/20 transition-[opacity,transform,visibility,background-color,box-shadow] duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:shadow-xl active:scale-90 sm:bottom-5 sm:right-5 sm:h-12 sm:w-12 ${
+      className={`group fixed bottom-4 right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-ink text-accent shadow-lg shadow-ink/20 transition-[opacity,transform,visibility,background-color,box-shadow] duration-300 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] hover:shadow-xl active:scale-90 sm:bottom-5 sm:right-5 sm:h-12 sm:w-12 ${
         visible
           ? "visible translate-y-0 scale-100 opacity-100"
           : "invisible pointer-events-none translate-y-3 scale-50 opacity-0"

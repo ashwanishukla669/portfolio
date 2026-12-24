@@ -2,14 +2,14 @@
 
 /* Design tokens. Change a colour or font here and the whole site updates. */
 @theme {
-  --color-lime: #b6fa58;
-  --color-lime-deep: #98e234;
-  --color-primary: #256b16;
-  --color-primary-dark: #17480d;
-  --color-ink: #12160f;
-  --color-muted: #555c50;
-  --color-line: #d9ded3;
-  --color-alt: #f2f5ed;
+  --color-accent: #d5d6d8;
+  --color-accent-deep: #b3b5b9;
+  --color-primary: #2b2d30;
+  --color-primary-dark: #000000;
+  --color-ink: #111213;
+  --color-muted: #55585c;
+  --color-line: #d9dadc;
+  --color-alt: #f3f3f4;
   --color-success: #17803d;
   --color-danger: #c81e1e;
 }
@@ -38,7 +38,7 @@ h3 {
 
 ::selection {
   background: var(--color-ink);
-  color: var(--color-lime);
+  color: var(--color-accent);
 }
 
 /* Shared page width */

@@ -34,7 +34,7 @@ export const About = () => (
         <dl className="grid gap-6 sm:grid-cols-2">
           {facts.map((fact) => (
             <div key={fact.label}>
-              <dt className="mb-1 font-semibold text-lime">{fact.label}</dt>
+              <dt className="mb-1 font-semibold text-accent">{fact.label}</dt>
               <dd className="leading-7 text-white/80">{fact.value}</dd>
             </div>
           ))}

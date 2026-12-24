@@ -12,16 +12,16 @@ const facts = [
 
 export default function Hero() {
   return (
-    <section id="home" className="scroll-mt-[72px] overflow-hidden bg-lime">
+    <section id="home" className="scroll-mt-[72px] overflow-hidden bg-accent">
       <div className="container-page grid lg:grid-cols-12 lg:gap-8">
         {/* The photo points at the headline, so it sits on its left on desktop */}
         <div className="relative order-2 mx-auto mt-8 w-full max-w-[400px] self-end lg:order-1 lg:col-span-5 lg:mt-6 lg:max-w-[500px]">
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 aspect-square translate-y-[18%] rounded-full bg-lime-deep"
+            className="absolute inset-x-0 bottom-0 aspect-square translate-y-[18%] rounded-full bg-accent-deep"
           />
           <Image
-            src="/ashwani-hero-photo.webp"
+            src="/ashwani-cutout.webp"
             alt="Ashwani Shukla"
             width={445}
             height={510}
@@ -67,7 +67,7 @@ export default function Hero() {
           {facts.map((fact) => (
             <div key={fact.label} className="flex flex-col-reverse justify-end">
               <dt className="mt-1 text-[15px] text-white/75">{fact.label}</dt>
-              <dd className="font-heading text-[30px] font-bold leading-none text-lime lg:text-[40px]">
+              <dd className="font-heading text-[30px] font-bold leading-none text-accent lg:text-[40px]">
                 {fact.value}
               </dd>
             </div>

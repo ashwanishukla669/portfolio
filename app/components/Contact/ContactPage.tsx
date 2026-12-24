@@ -479,7 +479,7 @@ export default function ContactPage() {
     ${
       errors[field]
         ? "border-danger focus:border-danger focus:ring-danger/20"
-        : "border-[#8a9282] focus:border-ink focus:ring-ink"
+        : "border-[#8a8d91] focus:border-ink focus:ring-ink"
     }
   `;
 
@@ -530,7 +530,7 @@ export default function ContactPage() {
               href={PHONE_LINK}
               className="group mb-6 flex items-start gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                 <FiPhone size={21} />
               </span>
 
@@ -549,7 +549,7 @@ export default function ContactPage() {
               href={`mailto:${EMAIL}`}
               className="group mb-6 flex items-start gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                 <FiMail size={21} />
               </span>
 
@@ -571,7 +571,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="group mb-6 flex items-start gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                 <FiLinkedin size={21} />
               </span>
 
@@ -589,7 +589,7 @@ export default function ContactPage() {
 
             {/* Location */}
             <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-ink">
                 <FiMapPin size={21} />
               </span>
 

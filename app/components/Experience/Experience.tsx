@@ -21,7 +21,7 @@ export const Experience = () => (
             <p className="lg:col-span-4">
               <span
                 className={`inline-block rounded-full px-5 py-2 font-heading text-xl font-bold ${
-                  index === 0 ? "bg-lime" : "bg-alt"
+                  index === 0 ? "bg-accent" : "bg-alt"
                 }`}
               >
                 {stage.period}

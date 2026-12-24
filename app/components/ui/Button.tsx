@@ -4,7 +4,7 @@ import Link from "next/link";
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary" | "lime";
+  variant?: "primary" | "secondary" | "accent";
 };
 
 const base =
@@ -13,7 +13,7 @@ const base =
 const variants = {
   primary: "border-ink bg-ink text-white hover:bg-transparent hover:text-ink",
   secondary: "border-ink text-ink hover:bg-ink hover:text-white",
-  lime: "border-lime bg-lime text-ink hover:bg-transparent hover:text-lime",
+  accent: "border-accent bg-accent text-ink hover:bg-transparent hover:text-accent",
 };
 
 // A link that looks like a button. Files (e.g. the resume) use a plain <a>.

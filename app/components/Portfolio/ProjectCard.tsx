@@ -35,7 +35,7 @@ export const ProjectCard = ({ project, detailed = false }: Props) => (
           {project.technologies.join(", ")}
         </p>
       </div>
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors duration-200 group-hover:bg-lime group-hover:text-ink">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-ink text-white transition-colors duration-200 group-hover:bg-accent group-hover:text-ink">
         <FiArrowUpRight size={22} aria-hidden="true" />
         <span className="sr-only">Opens the live website in a new tab</span>
       </span>

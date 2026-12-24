@@ -24,7 +24,7 @@ export const SocialIcons = ({ items, size = 16 }: SocialIconsProps) => {
           aria-label={label}
           className="w-11 h-11 flex items-center justify-center rounded-full
                      border border-white/20 text-white/80
-                     hover:border-lime hover:text-lime transition-colors"
+                     hover:border-accent hover:text-accent transition-colors"
         >
           <Icon size={size} strokeWidth={1.5} />
         </a>

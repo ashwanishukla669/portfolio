@@ -9,7 +9,7 @@ import {
 } from "../data/profile";
 
 const linkClass =
-  "inline-flex min-h-[44px] items-center whitespace-nowrap text-[15px] text-white/80 transition-colors duration-200 hover:text-lime";
+  "inline-flex min-h-[44px] items-center whitespace-nowrap text-[15px] text-white/80 transition-colors duration-200 hover:text-accent";
 
 export const Footer = () => {
   return (

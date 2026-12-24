@@ -67,7 +67,7 @@ export const Header = () => {
       : pathName === item.href;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 bg-lime text-ink">
+    <header className="fixed inset-x-0 top-0 z-50 bg-accent text-ink">
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link href="/" onClick={() => setOpen(false)} className="py-1">
           <span className="block font-heading text-xl font-bold leading-6">
@@ -124,7 +124,7 @@ export const Header = () => {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-lime lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-accent lg:hidden"
         >
           <div className="container-page py-4">
             <ul className="mb-6">

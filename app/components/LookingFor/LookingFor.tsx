@@ -10,7 +10,7 @@ const roles = [
 ];
 
 export const LookingFor = () => (
-  <Section tone="lime">
+  <Section tone="accent">
     <Reveal className="grid gap-10 lg:grid-cols-2 lg:items-end lg:gap-16">
       <div>
         <h2 className="mb-6 text-[40px] font-bold leading-none tracking-tight sm:text-[56px] lg:text-[68px]">
