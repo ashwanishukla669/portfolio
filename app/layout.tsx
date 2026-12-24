@@ -1,21 +1,20 @@
 
 import type { Metadata } from "next";
-import { Inter, Poppins } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
 import { BackToTop } from "./components/ui/BackToTop";
 import { SITE_URL, YEARS_EXPERIENCE } from "./data/profile";
 
-const inter = Inter({
-  variable: "--font-inter",
+const body = Funnel_Sans({
+  variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
 });
 
-const poppins = Poppins({
-  weight: ["600", "700"],
-  variable: "--font-poppins",
+const display = Funnel_Display({
+  variable: "--font-display",
   subsets: ["latin"],
   display: "swap",
 });
@@ -36,18 +35,6 @@ export const metadata: Metadata = {
 
   applicationName: "Ashwani Shukla Portfolio",
 
-  keywords: [
-    "Ashwani Shukla",
-    "Front-End Developer",
-    "React Developer",
-    "Next.js Developer",
-    "WordPress Developer",
-    "Shopify Developer",
-    "Elementor Developer",
-    "WooCommerce Developer",
-    "Front-End Developer Delhi",
-  ],
-
   authors: [
     {
       name: "Ashwani Shukla",
@@ -58,16 +45,13 @@ export const metadata: Metadata = {
   creator: "Ashwani Shukla",
   publisher: "Ashwani Shukla",
 
+  // Keep the whole site out of Google and other search engines.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    index: false,
+    follow: false,
+    noarchive: true,
+    noimageindex: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
   },
 
   openGraph: {
@@ -98,10 +82,10 @@ export default function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body
         suppressHydrationWarning
-        className={`${inter.variable} ${poppins.variable} antialiased`}
+        className={`${body.variable} ${display.variable} antialiased`}
       >
         <Header />
-        <main className="pt-[73px]">{children}</main>
+        <main className="pt-[72px]">{children}</main>
         <Footer />
 
         <BackToTop />

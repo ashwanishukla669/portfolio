@@ -12,11 +12,6 @@ export const NAV_ITEMS: NavItem[] = [
     section: "home",
   },
   {
-    label: "About",
-    href: "/#about",
-    section: "about",
-  },
-  {
     label: "Skills",
     href: "/#skills",
     section: "skills",
@@ -25,6 +20,11 @@ export const NAV_ITEMS: NavItem[] = [
     label: "Experience",
     href: "/#experience",
     section: "experience",
+  },
+  {
+    label: "About",
+    href: "/#about",
+    section: "about",
   },
   {
     label: "Projects",

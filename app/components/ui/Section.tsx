@@ -1,19 +1,24 @@
 import type { ReactNode } from "react";
 
+const tones = {
+  white: "bg-white text-ink",
+  soft: "bg-alt text-ink",
+  lime: "bg-lime text-ink",
+  ink: "bg-ink text-white",
+};
+
 type Props = {
   id?: string;
-  /** Light grey background, used on every second section. */
-  alt?: boolean;
+  /** Background colour of the band. */
+  tone?: keyof typeof tones;
   children: ReactNode;
 };
 
-// Full-width band with the shared page width and spacing inside.
-export const Section = ({ id, alt = false, children }: Props) => (
+// Full-width colour band with the shared page width and spacing inside.
+export const Section = ({ id, tone = "white", children }: Props) => (
   <section
     id={id}
-    className={`scroll-mt-[72px] py-10 md:py-[60px] lg:py-20 ${
-      alt ? "border-y border-line bg-alt" : "bg-white"
-    }`}
+    className={`scroll-mt-[72px] py-16 md:py-20 lg:py-28 ${tones[tone]}`}
   >
     <div className="container-page">{children}</div>
   </section>

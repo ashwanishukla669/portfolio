@@ -3,60 +3,57 @@ import { ButtonLink } from "../ui/Button";
 import { Reveal } from "../ui/Reveal";
 import { Section } from "../ui/Section";
 import { SectionHeader } from "../ui/SectionHeader";
-import { YEARS_EXPERIENCE } from "../../data/profile";
 import { experience } from "../../data/experience";
 
-export const Experience = () => {
-  return (
-    <Section id="experience" alt>
-      <SectionHeader label="Career" title="Professional" accent="Experience">
-        <p>
-          A journey of {YEARS_EXPERIENCE} years in web design and development.
-          Over the years, I have worked on different website development
-          projects, from WordPress websites and Shopify stores to WooCommerce
-          solutions and responsive frontend development.
-        </p>
-      </SectionHeader>
+export const Experience = () => (
+  <Section id="experience">
+    <SectionHeader title="Where I have worked">
+      <p>
+        I started as a web designer working in Photoshop, moved into HTML, and
+        now work as a senior frontend developer.
+      </p>
+    </SectionHeader>
 
-      <ol className="space-y-8">
-        {experience.map((stage) => (
-          <li key={stage.period}>
-            <Reveal className="grid gap-3 md:grid-cols-[180px_1fr] md:gap-6">
-              <p className="font-heading text-lg font-semibold text-primary md:pt-6">
+    <ol className="space-y-12 lg:space-y-16">
+      {experience.map((stage, index) => (
+        <li key={stage.period}>
+          <Reveal className="grid gap-5 lg:grid-cols-12 lg:gap-8">
+            <p className="lg:col-span-4">
+              <span
+                className={`inline-block rounded-full px-5 py-2 font-heading text-xl font-bold ${
+                  index === 0 ? "bg-lime" : "bg-alt"
+                }`}
+              >
                 {stage.period}
-              </p>
+              </span>
+            </p>
 
-              <div className="divide-y divide-line rounded-xl border border-line bg-white px-6 shadow-sm">
-                {stage.jobs.map((job) => (
-                  <div key={job.company} className="py-6">
-                    <h3 className="text-lg font-semibold leading-7 text-ink">
-                      {job.role}
-                    </h3>
-                    <p className="mb-2 text-[15px] font-medium text-ink">
-                      {job.company}
-                    </p>
-                    <p className="max-w-[760px] text-[15px] leading-7 text-muted">
-                      {job.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Reveal>
-          </li>
-        ))}
-      </ol>
+            <div className="space-y-9 lg:col-span-8">
+              {stage.jobs.map((job) => (
+                <div key={job.company}>
+                  <h3 className="text-2xl font-bold leading-tight tracking-tight">
+                    {job.company}
+                  </h3>
+                  <p className="mt-1 text-base font-semibold">{job.role}</p>
+                  <p className="mt-2 max-w-[640px] text-base leading-7 text-muted">
+                    {job.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </li>
+      ))}
+    </ol>
 
-      <Reveal className="mt-8 md:pl-[204px]">
-        <ButtonLink
-          href="/pdf/resume.pdf"
-          download="Ashwani_Shukla_Resume.pdf"
-          variant="secondary"
-          className="w-full sm:w-auto"
-        >
-          <FiDownload size={18} aria-hidden="true" />
-          Download Full Resume
-        </ButtonLink>
-      </Reveal>
-    </Section>
-  );
-};
+    <ButtonLink
+      href="/pdf/resume.pdf"
+      download="Ashwani_Shukla_Resume.pdf"
+      variant="secondary"
+      className="mt-12 lg:mt-16"
+    >
+      <FiDownload size={18} aria-hidden="true" />
+      Download full resume
+    </ButtonLink>
+  </Section>
+);

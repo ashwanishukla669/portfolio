@@ -7,11 +7,11 @@ type Props = {
 };
 
 const tabs = [
-  { value: "all", label: "All Projects" },
+  { value: "all", label: "All" },
   { value: "react", label: "React / Next.js" },
   { value: "shopify", label: "Shopify" },
   { value: "wordPress", label: "WordPress" },
-  { value: "static", label: "Static Websites" },
+  { value: "static", label: "HTML / CSS / JS" },
 ];
 
 export const PortfolioTabs = ({
@@ -22,7 +22,7 @@ export const PortfolioTabs = ({
     <div
       role="group"
       aria-label="Filter portfolio projects"
-      className="mb-8 flex flex-wrap items-center justify-start gap-3"
+      className="mb-10 flex flex-wrap gap-2.5 lg:mb-14"
     >
       {tabs.map((tab) => {
         const isActive = active === tab.value;
@@ -34,14 +34,13 @@ export const PortfolioTabs = ({
             onClick={() => setActive(tab.value)}
             aria-pressed={isActive}
             className={`
-              rounded-lg border px-5 min-h-[44px]
-              text-[13px] font-semibold
+              rounded-full border-2 px-5 min-h-[44px]
+              text-[15px] font-semibold
               transition-colors duration-200
-              sm:text-[14px]
               ${
                 isActive
-                  ? "border-primary bg-primary text-white"
-                  : "border-line bg-white text-ink hover:border-primary hover:text-primary"
+                  ? "border-ink bg-ink text-white"
+                  : "border-line text-ink hover:border-ink"
               }
             `}
           >

@@ -23,8 +23,8 @@ export const SocialIcons = ({ items, size = 16 }: SocialIconsProps) => {
           rel={target === "_blank" ? "noopener noreferrer" : undefined}
           aria-label={label}
           className="w-11 h-11 flex items-center justify-center rounded-full
-                     border border-white/20 text-slate-300
-                     hover:border-white hover:text-white transition-colors"
+                     border border-white/20 text-white/80
+                     hover:border-lime hover:text-lime transition-colors"
         >
           <Icon size={size} strokeWidth={1.5} />
         </a>

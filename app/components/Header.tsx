@@ -67,13 +67,13 @@ export const Header = () => {
       : pathName === item.href;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-white">
+    <header className="fixed inset-x-0 top-0 z-50 bg-lime text-ink">
       <div className="container-page flex h-[72px] items-center justify-between gap-6">
         <Link href="/" onClick={() => setOpen(false)} className="py-1">
-          <span className="block font-heading text-lg font-bold leading-6 text-ink">
+          <span className="block font-heading text-xl font-bold leading-6">
             Ashwani Shukla
           </span>
-          <span className="block text-[13px] leading-5 text-muted">
+          <span className="block text-[13px] leading-5">
             {JOB_TITLE}
           </span>
         </Link>
@@ -85,8 +85,8 @@ export const Header = () => {
                 <Link
                   href={item.href}
                   aria-current={isActive(item) ? "page" : undefined}
-                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 text-[15px] font-medium transition-colors duration-200 hover:text-primary ${
-                    isActive(item) ? "text-primary" : "text-ink"
+                  className={`flex min-h-[44px] items-center rounded-lg px-3.5 text-[15px] font-medium decoration-2 underline-offset-8 hover:underline ${
+                    isActive(item) ? "underline decoration-2 underline-offset-8" : ""
                   }`}
                 >
                   {item.label}
@@ -124,18 +124,18 @@ export const Header = () => {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 bottom-0 top-[73px] overflow-y-auto bg-white lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto bg-lime lg:hidden"
         >
           <div className="container-page py-4">
             <ul className="mb-6">
               {NAV_ITEMS.map((item) => (
-                <li key={item.label} className="border-b border-line">
+                <li key={item.label} className="border-b border-ink/25">
                   <Link
                     href={item.href}
                     onClick={() => setOpen(false)}
                     aria-current={isActive(item) ? "page" : undefined}
-                    className={`flex min-h-[52px] items-center text-base font-medium ${
-                      isActive(item) ? "text-primary" : "text-ink"
+                    className={`flex min-h-[60px] items-center font-heading text-2xl font-bold ${
+                      isActive(item) ? "underline decoration-2 underline-offset-8" : ""
                     }`}
                   >
                     {item.label}
@@ -150,7 +150,7 @@ export const Header = () => {
               className="w-full"
             >
               <FiDownload size={18} aria-hidden="true" />
-              Download Resume
+              Download resume
             </ButtonLink>
           </div>
         </nav>

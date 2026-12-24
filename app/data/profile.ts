@@ -13,5 +13,5 @@ export const EMAIL = "info@ashwanishukla.in";
 export const PHONE_DISPLAY = "+91-8130767817";
 export const PHONE_LINK = "tel:+918130767817";
 
-// Public address of this portfolio (used for SEO tags, sitemap and robots.txt).
+// Public address of this portfolio (used for link previews).
 export const SITE_URL = "https://ashwanidev.vercel.app";

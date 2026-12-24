@@ -4,17 +4,16 @@ import Link from "next/link";
 type Props = AnchorHTMLAttributes<HTMLAnchorElement> & {
   href: string;
   children: ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "lime";
 };
 
 const base =
-  "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg border px-6 text-[15px] font-semibold transition-colors duration-200";
+  "inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border-2 px-7 text-base font-semibold transition-colors duration-200";
 
 const variants = {
-  primary:
-    "border-primary bg-primary text-white hover:border-primary-dark hover:bg-primary-dark",
-  secondary:
-    "border-primary bg-white text-primary hover:border-primary-dark hover:text-primary-dark",
+  primary: "border-ink bg-ink text-white hover:bg-transparent hover:text-ink",
+  secondary: "border-ink text-ink hover:bg-ink hover:text-white",
+  lime: "border-lime bg-lime text-ink hover:bg-transparent hover:text-lime",
 };
 
 // A link that looks like a button. Files (e.g. the resume) use a plain <a>.

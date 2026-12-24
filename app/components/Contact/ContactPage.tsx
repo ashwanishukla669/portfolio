@@ -13,7 +13,7 @@ import {
   FiAlertCircle,
 } from "react-icons/fi";
 import { Section } from "../ui/Section";
-import { SectionHeader } from "../ui/SectionHeader";
+import { PageHeader } from "../ui/PageHeader";
 import {
   EMAIL,
   LOCATION,
@@ -479,7 +479,7 @@ export default function ContactPage() {
     ${
       errors[field]
         ? "border-danger focus:border-danger focus:ring-danger/20"
-        : "border-line focus:border-primary focus:ring-primary/20"
+        : "border-[#8a9282] focus:border-ink focus:ring-ink"
     }
   `;
 
@@ -499,33 +499,27 @@ export default function ContactPage() {
     ) : null;
 
   return (
-    <Section>
-      <SectionHeader
-        as="h1"
-        label="Contact Me"
-        title="Let&apos;s"
-        accent="Connect"
-      >
+    <>
+      <PageHeader title="Let&apos;s talk">
         <p>
-          I&apos;m Ashwani Shukla, a web developer with {YEARS_EXPERIENCE}{" "}
-          years of experience in WordPress, Shopify and frontend development.
-          This portfolio highlights my technical skills, development experience
-          and selected work. I&apos;m open to full-time roles, so if you are
-          hiring, feel free to connect.
+          I have {YEARS_EXPERIENCE} years of experience in WordPress, Shopify
+          and frontend development, and I am open to full-time roles. If you
+          are hiring, call, email or send a message here.
         </p>
-      </SectionHeader>
+      </PageHeader>
 
+      <Section>
       {/* Contact Layout */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Left Column */}
         <div className="space-y-6 lg:col-span-5">
           {/* Contact Information */}
-          <div className="rounded-xl shadow-sm border border-line bg-white p-6 sm:p-7">
-            <h2 className="mb-3 text-xl font-semibold text-ink">
+          <div className="rounded-2xl bg-alt p-6 sm:p-7">
+            <h2 className="mb-3 text-2xl font-bold text-ink">
               Contact Information
             </h2>
 
-            <p className="mb-7 text-sm leading-7 text-muted">
+            <p className="mb-7 text-base leading-7 text-muted">
               Open to discussing frontend development,
               WordPress, Shopify, and relevant career
               opportunities.
@@ -536,16 +530,16 @@ export default function ContactPage() {
               href={PHONE_LINK}
               className="group mb-6 flex items-start gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-primary/10 text-primary">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
                 <FiPhone size={21} />
               </span>
 
               <span className="min-w-0">
-                <span className="mb-1 block text-xs text-muted">
+                <span className="mb-1 block text-sm text-muted">
                   Call
                 </span>
 
-                <span className="break-all text-sm font-medium text-ink transition-colors group-hover:text-primary">
+                <span className="break-all text-base font-medium text-ink transition-colors group-hover:text-primary">
                   {PHONE_DISPLAY}
                 </span>
               </span>
@@ -555,16 +549,16 @@ export default function ContactPage() {
               href={`mailto:${EMAIL}`}
               className="group mb-6 flex items-start gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-primary/10 text-primary">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
                 <FiMail size={21} />
               </span>
 
               <span className="min-w-0">
-                <span className="mb-1 block text-xs text-muted">
+                <span className="mb-1 block text-sm text-muted">
                   Email
                 </span>
 
-                <span className="break-all text-sm font-medium text-ink transition-colors group-hover:text-primary">
+                <span className="break-all text-base font-medium text-ink transition-colors group-hover:text-primary">
                   {EMAIL}
                 </span>
               </span>
@@ -577,16 +571,16 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="group mb-6 flex items-start gap-4"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-primary/10 text-primary">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
                 <FiLinkedin size={21} />
               </span>
 
               <span className="min-w-0">
-                <span className="mb-1 block text-xs text-muted">
+                <span className="mb-1 block text-sm text-muted">
                   LinkedIn
                 </span>
 
-                <span className="flex items-center gap-2 break-all text-sm font-medium text-ink transition-colors group-hover:text-primary">
+                <span className="flex items-center gap-2 break-all text-base font-medium text-ink transition-colors group-hover:text-primary">
                   linkedin.com/in/shuklaashwani
                   <FiArrowUpRight className="shrink-0" />
                 </span>
@@ -595,16 +589,16 @@ export default function ContactPage() {
 
             {/* Location */}
             <div className="flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-primary/10 text-primary">
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-lime text-ink">
                 <FiMapPin size={21} />
               </span>
 
               <div>
-                <span className="mb-1 block text-xs text-muted">
+                <span className="mb-1 block text-sm text-muted">
                   Location
                 </span>
 
-                <span className="text-sm font-medium text-ink">
+                <span className="text-base font-medium text-ink">
                   {LOCATION}
                 </span>
               </div>
@@ -612,7 +606,7 @@ export default function ContactPage() {
           </div>
 
           {/* Availability Card */}
-          <div className="rounded-xl shadow-sm border border-line bg-white p-6 sm:p-7">
+          <div className="rounded-2xl bg-alt p-6 sm:p-7">
             <div className="mb-3 flex items-center gap-3">
               <span className="h-2.5 w-2.5 rounded-full bg-success" />
 
@@ -621,7 +615,7 @@ export default function ContactPage() {
               </h3>
             </div>
 
-            <p className="mb-5 text-sm leading-7 text-muted">
+            <p className="mb-5 text-base leading-7 text-muted">
               I&apos;m currently looking for a full-time
               role. Interested in opportunities involving
               WordPress, Shopify, React.js, Next.js,
@@ -653,13 +647,13 @@ export default function ContactPage() {
 
         {/* Right Column: Contact Form */}
         <div className="lg:col-span-7">
-          <div className="h-full rounded-xl shadow-sm border border-line bg-white p-6 sm:p-8">
+          <div className="h-full rounded-2xl bg-alt p-6 sm:p-8">
             <div className="mb-7">
-              <h2 className="mb-2 text-xl font-semibold text-ink">
+              <h2 className="mb-2 text-2xl font-bold text-ink">
                 Send a Message
               </h2>
 
-              <p className="text-sm leading-7 text-muted">
+              <p className="text-base leading-7 text-muted">
                 Share a few details about the role or
                 opportunity.
               </p>
@@ -687,7 +681,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="mb-2 block text-sm font-medium text-ink"
+                    className="mb-2 block text-base font-medium text-ink"
                   >
                     Your Name *
                   </label>
@@ -720,7 +714,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="mb-2 block text-sm font-medium text-ink"
+                    className="mb-2 block text-base font-medium text-ink"
                   >
                     Email Address *
                   </label>
@@ -755,7 +749,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-phone"
-                    className="mb-2 block text-sm font-medium text-ink"
+                    className="mb-2 block text-base font-medium text-ink"
                   >
                     Phone Number *
                   </label>
@@ -790,7 +784,7 @@ export default function ContactPage() {
                 <div>
                   <label
                     htmlFor="contact-subject"
-                    className="mb-2 block text-sm font-medium text-ink"
+                    className="mb-2 block text-base font-medium text-ink"
                   >
                     Subject *
                   </label>
@@ -823,7 +817,7 @@ export default function ContactPage() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="mb-2 block text-sm font-medium text-ink"
+                  className="mb-2 block text-base font-medium text-ink"
                 >
                   Your Message (Optional)
                 </label>
@@ -879,8 +873,8 @@ export default function ContactPage() {
                 disabled={isSubmitting}
                 className="
                   inline-flex items-center justify-center gap-2
-                  rounded-lg bg-primary
-                  min-h-[48px] w-full px-6 sm:w-auto
+                  rounded-full bg-ink
+                  min-h-[52px] w-full px-6 sm:w-auto
                   text-[15px] font-semibold
                   text-white
                   transition-all duration-300
@@ -899,6 +893,7 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </Section>
+      </Section>
+    </>
   );
 }

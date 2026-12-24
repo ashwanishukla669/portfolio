@@ -2,20 +2,21 @@
 
 /* Design tokens. Change a colour or font here and the whole site updates. */
 @theme {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1e40af;
-  --color-accent: #f59e0b;
-  --color-ink: #0f172a;
-  --color-muted: #64748b;
-  --color-line: #e2e8f0;
-  --color-alt: #f8fafc;
-  --color-success: #16a34a;
-  --color-danger: #dc2626;
+  --color-lime: #b6fa58;
+  --color-lime-deep: #98e234;
+  --color-primary: #256b16;
+  --color-primary-dark: #17480d;
+  --color-ink: #12160f;
+  --color-muted: #555c50;
+  --color-line: #d9ded3;
+  --color-alt: #f2f5ed;
+  --color-success: #17803d;
+  --color-danger: #c81e1e;
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), sans-serif;
-  --font-heading: var(--font-poppins), sans-serif;
+  --font-sans: var(--font-body), sans-serif;
+  --font-heading: var(--font-display), sans-serif;
 }
 
 :root {
@@ -25,40 +26,46 @@
 body {
   background: #ffffff;
   color: var(--color-ink);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-body), sans-serif;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-poppins), sans-serif;
+  font-family: var(--font-display), sans-serif;
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-lime);
 }
 
 /* Shared page width */
 .container-page {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin-inline: auto;
-  padding-inline: 16px;
+  padding-inline: 20px;
 }
 
 @media (min-width: 768px) {
   .container-page {
-    padding-inline: 24px;
+    padding-inline: 40px;
   }
 }
 
+/* Website screenshot that scrolls inside its frame while you hover the card */
+.shot {
+  object-fit: cover;
+  object-position: top;
+}
+
 /* ---------- Motion ----------
-   Every animation below is switched off for visitors who ask their device
-   for reduced motion. Only opacity / transform are animated (no layout shift). */
+   Switched off for visitors who ask their device for reduced motion. */
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(20px); }
   to   { opacity: 1; transform: none; }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to   { opacity: 1; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -71,15 +78,20 @@ h3 {
     animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms) backwards;
   }
 
-  .page-enter {
-    animation: fade-in 0.4s ease-out both;
+  .shot {
+    transition: object-position 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .group:hover .shot,
+  .group:focus-visible .shot {
+    object-position: bottom;
   }
 }
 
 /* Keyboard focus ring (not shown after a mouse click). Form fields keep their own ring. */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
-  outline-offset: 2px;
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
 }
 
 input:focus-visible,

@@ -1,69 +1,45 @@
-import { Section } from "../ui/Section";
-import { SectionHeader } from "../ui/SectionHeader";
+import Image from "next/image";
 import { Reveal } from "../ui/Reveal";
-import { CountUp } from "../ui/CountUp";
+import { Section } from "../ui/Section";
 import { YEARS_EXPERIENCE } from "../../data/profile";
-
-const stats = [
-  {
-    value: YEARS_EXPERIENCE,
-    label: "Years of Experience",
-    note: "Building professional websites and eCommerce solutions since 2013.",
-  },
-  {
-    value: "50+",
-    label: "Projects Delivered",
-    note: "Developed WordPress, Shopify, and custom frontend websites.",
-  },
-];
 
 const facts = [
   { label: "Education", value: "Bachelor of Arts (BA), University of Delhi" },
   { label: "Languages", value: "English (Professional), Hindi (Native)" },
 ];
 
-export const About = () => {
-  return (
-    <Section id="about" alt>
-      <SectionHeader
-        label="About Me"
-        title="My Journey in"
-        accent="Web Development"
-      >
-        <p>
-          Based in Rohini, Delhi, I have {YEARS_EXPERIENCE} years of experience
-          in web development, working with WordPress, Shopify and modern
-          frontend technologies. My work focuses on building responsive
-          websites, customizing web platforms and creating user-friendly
-          digital experiences for different business requirements.
+export const About = () => (
+  <Section id="about" tone="ink">
+    <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-2xl lg:col-span-6 lg:aspect-square">
+        <Image
+          src="/profile-pic.webp"
+          alt="Ashwani Shukla at a desk"
+          fill
+          sizes="(max-width: 1023px) 100vw, 600px"
+          className="object-cover object-[48%_center]"
+        />
+      </div>
+
+      <div className="lg:col-span-6">
+        <h2 className="mb-6 text-[34px] font-bold leading-[1.05] tracking-tight sm:text-[44px] lg:text-[52px]">
+          Building for the web since 2013
+        </h2>
+        <p className="mb-8 max-w-[560px] text-lg leading-8 text-white/80">
+          I am based in Rohini, Delhi, and have {YEARS_EXPERIENCE} years of
+          experience with WordPress, Shopify and modern frontend technologies.
+          I focus on responsive websites, customised platforms and pages that
+          people find easy to use.
         </p>
-      </SectionHeader>
-
-      <Reveal className="grid gap-6 md:grid-cols-2">
-        {stats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-xl border border-line bg-white p-6 shadow-sm"
-          >
-            <p className="font-heading text-[36px] font-bold leading-none text-primary">
-              <CountUp value={stat.value} />
-            </p>
-            <h3 className="mb-1 mt-3 text-lg font-semibold text-ink">
-              {stat.label}
-            </h3>
-            <p className="text-[15px] leading-6 text-muted">{stat.note}</p>
-          </div>
-        ))}
-
-        {facts.map((fact) => (
-          <div key={fact.label} className="border-l-2 border-primary pl-4">
-            <h3 className="mb-1 text-lg font-semibold text-ink">
-              {fact.label}
-            </h3>
-            <p className="text-[15px] leading-6 text-muted">{fact.value}</p>
-          </div>
-        ))}
-      </Reveal>
-    </Section>
-  );
-};
+        <dl className="grid gap-6 sm:grid-cols-2">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="mb-1 font-semibold text-lime">{fact.label}</dt>
+              <dd className="leading-7 text-white/80">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Reveal>
+  </Section>
+);
