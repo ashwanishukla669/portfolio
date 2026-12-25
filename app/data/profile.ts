@@ -9,7 +9,7 @@ export const JOB_TITLE = "Sr. Frontend Developer";
 export const SPECIALITY = "WordPress, Shopify & React.js";
 export const LOCATION = "Rohini, Delhi, India";
 
-export const EMAIL = "info@ashwanishukla.in";
+export const EMAIL = "ashwanishukla669@gmail.com";
 export const PHONE_DISPLAY = "+91-8130767817";
 export const PHONE_LINK = "tel:+918130767817";
 

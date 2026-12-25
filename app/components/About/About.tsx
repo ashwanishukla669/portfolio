@@ -13,7 +13,7 @@ export const About = () => (
     <Reveal className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-16">
       <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-6 lg:aspect-square">
         <Image
-          src="/profile-pic.webp"
+          src="/profile-photo.webp"
           alt="Ashwani Shukla at a desk"
           fill
           sizes="(max-width: 1023px) 100vw, 600px"
